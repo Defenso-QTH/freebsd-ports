@@ -117,11 +117,11 @@ LUAJIT_DEFAULT?=	luajit
 .  endif
 # Possible values: 5.10, 5.20, 6.8
 MONO_DEFAULT?=		5.20
-# Possible values: 8.0, 8.4, 9.7, 26.7, 10.11m, 11.4m, 11.8m
+# Possible values: 8.0, 8.4, 9.7, 26.7, 26.10, 10.11m, 11.4m, 11.8m
 MYSQL_DEFAULT?=		8.4
 # Possible values: ninja, samurai
 NINJA_DEFAULT?=		ninja
-# Possible value: 20, 22, 24, 26, current, lts (Note: current = 26 and lts = 24)
+# Possible value: 22, 24, 26, current, lts (Note: current = 26 and lts = 24)
 NODEJS_DEFAULT?=	lts
 # Possible value: 25, 26, 27
 OPENLDAP_DEFAULT?=	26
@@ -205,7 +205,7 @@ SSL_DEFAULT?=	base
 .  endif
 # Possible values: default, sssd
 SUDO_DEFAULT?=		default
-# Possible values: 8.6, 9.0
+# Possible values: 8.6, 9.1
 TCLTK_DEFAULT?=		8.6
 # Possible values: 6, 7
 VARNISH_DEFAULT?=	6

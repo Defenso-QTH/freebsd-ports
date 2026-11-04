@@ -209,9 +209,6 @@
     SUBDIR += mailgraph
     SUBDIR += mailhog
     SUBDIR += mailio
-    SUBDIR += mailman
-    SUBDIR += mailman-exim4
-    SUBDIR += mailman-postfix
     SUBDIR += mailman3
     SUBDIR += mailpit
     SUBDIR += mailscanner
@@ -422,6 +419,7 @@
     SUBDIR += p5-Net-LMTP
     SUBDIR += p5-Net-ManageSieve
     SUBDIR += p5-Net-POP3-SSLWrapper
+    SUBDIR += p5-Net-POP3-XOAuth2
     SUBDIR += p5-Net-QMTP
     SUBDIR += p5-Net-SMTP-Server
     SUBDIR += p5-Net-SMTP-TLS
@@ -477,6 +475,7 @@
     SUBDIR += perdition
     SUBDIR += pflogsumm
     SUBDIR += pfqueue
+    SUBDIR += php80-mailparse
     SUBDIR += php82-imap
     SUBDIR += php83-imap
     SUBDIR += phplist
@@ -536,6 +535,7 @@
     SUBDIR += py-mailnag
     SUBDIR += py-mailsuite
     SUBDIR += py-managesieve3
+    SUBDIR += py-minismtpd
     SUBDIR += py-notmuch
     SUBDIR += py-notmuch2
     SUBDIR += py-offlineimap
@@ -546,6 +546,7 @@
     SUBDIR += py-pymilter
     SUBDIR += py-pysasl
     SUBDIR += py-pyspf
+    SUBDIR += py-python-oxmsg
     SUBDIR += py-python-slimta
     SUBDIR += py-pyzmail
     SUBDIR += py-resend
@@ -751,6 +752,8 @@
     SUBDIR += ssmtp
     SUBDIR += stalwart
     SUBDIR += stalwart-cli
+    SUBDIR += stalwart-migrate
+    SUBDIR += stalwart-proxy
     SUBDIR += surblhost
     SUBDIR += swaks
     SUBDIR += sylpheed
