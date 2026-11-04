@@ -1,6 +1,6 @@
---- codex-rs/features/src/lib.rs.orig	2026-10-08 16:56:07 UTC
+--- codex-rs/features/src/lib.rs.orig	2026-10-27 18:19:19 UTC
 +++ codex-rs/features/src/lib.rs
-@@ -992,7 +992,8 @@ pub const FEATURES: &[FeatureSpec] = &[
+@@ -1069,7 +1069,8 @@ pub const FEATURES: &[FeatureSpec] = &[
          id: Feature::DaemonAutoStart,
          key: "daemon_auto_start",
          stage: Stage::Stable,
@@ -9,4 +9,4 @@
 +        default_enabled: !cfg!(target_os = "freebsd"),
      },
      FeatureSpec {
-         id: Feature::TranscriptV2,
+         id: Feature::TuiMultiBackend,

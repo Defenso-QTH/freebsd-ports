@@ -166,14 +166,14 @@ jobs:
       # the packages built weeks ago.  Counting packages per hash cannot
       # see this and points at whichever build happened to be largest.
       #
-      # Current pin: this branch is rebased onto upstream 3a3ea9a0eb
-      # (build of 2026-10-13).  The hash histogram at the time:
+      # Current pin: upstream e7b90946d5 (build of 2026-11-04), merged
+      # into this branch.  The hash histogram at the time:
       #
-      #   67f48ac8ea  18819 pkgs  built 2026-10-04   <- "dominant"
-      #   3a3ea9a0eb  15831 pkgs  built 2026-10-13   <- newest, correct
-      #   930789a27e   2973 pkgs  built 2026-10-09
-      #   082d07dd33    519 pkgs  built 2026-10-08
-      #   0b23c55e5d    276 pkgs  built 2026-10-05   <- previous pin
+      #   ccd47a9adb  20681 pkgs  built 2026-10-23   <- "dominant"
+      #   e7b90946d5   8078 pkgs  built 2026-11-04   <- newest, correct
+      #   7bbf4905e5   5971 pkgs  built 2026-10-25
+      #   54c8a47fe5   2394 pkgs  built 2026-10-31
+      #   0121f370d8    815 pkgs  built 2026-10-27
       #
       # The same mistake on the 2026-09-15 pin: the dominant e66ef70ebb
       # dated from 2026-08-27, the newest build ab9b0dae6a from 09-15.

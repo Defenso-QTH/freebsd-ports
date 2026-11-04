@@ -1,5 +1,5 @@
 PORTNAME=	grist-core
-PORTVERSION=	1.7.21
+PORTVERSION=	1.7.22
 DISTVERSIONPREFIX=	v
 CATEGORIES=	www
 MASTER_SITES=	LOCAL/mfechner/${PORTNAME}/:yarncache
@@ -70,7 +70,7 @@ do-install:
 		${WRKSRC}/node_modules/@gristlabs/sqlite3/build/Release/obj.target/nothing
 
 	# Install main directories
-.for d in node_modules _build bower_components plugins static
+.for d in node_modules assets _build bower_components plugins static
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} ${d} ${STAGEDIR}${WWWDIR})
 .endfor
 
