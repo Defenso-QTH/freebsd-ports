@@ -34,7 +34,6 @@
     SUBDIR += chez-scheme
     SUBDIR += chibi-scheme
     SUBDIR += chicken
-    SUBDIR += cim
     SUBDIR += cjs
     SUBDIR += cling
     SUBDIR += clips
@@ -276,7 +275,6 @@
     SUBDIR += pfe
     SUBDIR += pharo
     SUBDIR += php-mode.el
-    SUBDIR += php80-legacy
     SUBDIR += php82
     SUBDIR += php82-extensions
     SUBDIR += php83
@@ -384,15 +382,16 @@
     SUBDIR += tauthon
     SUBDIR += tcbasic
     SUBDIR += tcc
+    SUBDIR += tcl
     SUBDIR += tcl-manual
     SUBDIR += tcl-wrapper
     SUBDIR += tcl86
-    SUBDIR += tcl
     SUBDIR += tclX
     SUBDIR += tolua
     SUBDIR += tolua++
     SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
+    SUBDIR += typescript-devel
     SUBDIR += typescript-go
     SUBDIR += typstyle
     SUBDIR += ucc
@@ -410,5 +409,6 @@
     SUBDIR += zig
     SUBDIR += zig014
     SUBDIR += zig015
+    SUBDIR += zig016
 
 .include <bsd.port.subdir.mk>

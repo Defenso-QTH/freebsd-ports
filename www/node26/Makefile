@@ -1,7 +1,6 @@
 PORTNAME=	node
 PORTVERSION=	${NODEJS_PORTVERSION}
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://nodejs.org/dist/v${PORTVERSION}/
 PKGNAMESUFFIX=	${PORTVERSION:R:R}
@@ -33,13 +32,12 @@ LIB_DEPENDS=	libada.so:devel/libada \
 		libnghttp3.so:www/libnghttp3 \
 		libngtcp2.so:net/libngtcp2 \
 		libsimdjson.so:devel/simdjson \
-		libsqlite3.so:databases/sqlite3 \
 		libuv.so:devel/libuv \
 		libuvwasi.so:devel/uvwasi \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	corepack>=0:www/corepack
 
-USES=		cargo compiler:c++20-lang gmake localbase pkgconfig python:build shebangfix tar:xz
+USES=		cargo compiler:c++20-lang gmake localbase pkgconfig python:build shebangfix sqlite tar:xz
 
 # merve stays bundled: devel/merve links the system libsimdutf, while node
 # bundles and exports its own simdutf. rtld binds libsimdutf's internal calls
