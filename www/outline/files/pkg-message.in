@@ -1,0 +1,39 @@
+[
+{ type: install
+  message: <<EOM
+Outline needs PostgreSQL and Redis, which can run on this or another host,
+for example from the databases/postgresql18-server and databases/redis
+ports.
+
+1. Create a PostgreSQL role and database:
+
+     createuser -U postgres outline
+     createdb -U postgres -O outline outline
+
+2. Copy %%ETCDIR%%/outline.env.sample to %%ETCDIR%%/outline.env if it is
+   not there, then set at least:
+
+     URL           the address users reach Outline at
+     SECRET_KEY    output of: openssl rand -hex 32
+     UTILS_SECRET  output of: openssl rand -hex 32
+     DATABASE_URL  and REDIS_URL, if not on this host
+     FORCE_HTTPS   false, unless a reverse proxy terminates TLS
+
+   and one sign-in method (OIDC_*, GOOGLE_*, SLACK_*, ... or SMTP_* for
+   email links).  Outline has no local passwords.
+
+   Files are stored in %%OUTLINE_DATADIR%%/data by default.
+
+3. Enable and start the service:
+
+     sysrc outline_enable=YES
+     service outline start
+
+   The first start creates the database schema; later starts apply the
+   migrations of a new version.  Outline listens on port 3000.
+
+Importing PDF files is not available: the parser Outline uses publishes
+no native module for FreeBSD.
+EOM
+}
+]
