@@ -39,10 +39,9 @@ GROUPS=		${PORTNAME}
 post-patch:
 	${CP} ${FILESDIR}/swc-wasm-build.js ${WRKSRC}/
 
-# The steps of "yarn build" after "yarn clean", preceded by the postinstall
-# script, which the offline install skips.
+# The steps of "yarn build" after "yarn clean".  The offline install has
+# already run the postinstall script, which applies patches/.
 do-build:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${NPM_CMDNAME} patch-package
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${NPM_CMDNAME} vite:build
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${NPM_CMDNAME} build:i18n
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${NPM_CMDNAME} build:server
@@ -60,7 +59,9 @@ do-install:
 		-e 's|^REDIS_URL=.*|REDIS_URL=redis://localhost:6379|' \
 		-e 's|^FILE_STORAGE_LOCAL_ROOT_DIR=.*|FILE_STORAGE_LOCAL_ROOT_DIR=/var/db/${PORTNAME}/data|' \
 		${WRKSRC}/.env.sample > ${STAGEDIR}${ETCDIR}/outline.env.sample
-	${RLN} ${STAGEDIR}${ETCDIR}/outline.env ${STAGEDIR}${WWWDIR}/.env
+# outline.env only exists once installed from the sample, so the link
+# cannot be made relative against the stage directory.
+	${LN} -s ${ETCDIR}/outline.env ${STAGEDIR}${WWWDIR}/.env
 
 post-install:
 # The .bin wrappers only serve the command line, node-gyp is a build tool,
