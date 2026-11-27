@@ -1,5 +1,5 @@
-TIMESTAMP = 1793369691
-SHA256 (go/devel_please/thought-machine-please-v17.34.0_GH0/go.mod) = e8f316233dfa64e15592ab4fca314f7ab6066b6fe27d07c287907d07056c4125
-SIZE (go/devel_please/thought-machine-please-v17.34.0_GH0/go.mod) = 5340
-SHA256 (go/devel_please/thought-machine-please-v17.34.0_GH0/thought-machine-please-v17.34.0_GH0.tar.gz) = 8789575ab36dca4fa625b1c123890faedda3876984075d94b483e3a02db36fc9
-SIZE (go/devel_please/thought-machine-please-v17.34.0_GH0/thought-machine-please-v17.34.0_GH0.tar.gz) = 2159116
+TIMESTAMP = 1795441216
+SHA256 (go/devel_please/thought-machine-please-v17.35.2_GH0/go.mod) = 890d0200c736e7d6a7b2d529d6d656595f3cb7f51c25df2be5207743b5192352
+SIZE (go/devel_please/thought-machine-please-v17.35.2_GH0/go.mod) = 5278
+SHA256 (go/devel_please/thought-machine-please-v17.35.2_GH0/thought-machine-please-v17.35.2_GH0.tar.gz) = e9d64969ccccc4f2dd31207d01f509a5e378bb24525bed5b471fdc20d19259b1
+SIZE (go/devel_please/thought-machine-please-v17.35.2_GH0/thought-machine-please-v17.35.2_GH0.tar.gz) = 2789419

@@ -1,5 +1,5 @@
 PORTNAME=	anki
-DISTVERSION=	26.09.3
+DISTVERSION=	26.09.4
 # Don't forget to update ${_MY_BUILDHASH} if DISTVERSION changes
 CATEGORIES=	games education python
 
@@ -58,6 +58,8 @@ CARGO_INSTALL=	no
 
 CARGO_TARGET_DIR=	${WRKSRC}/out/rust
 
+NPM_PREFETCH_ARCHS=	amd64 aarch64
+
 # Variables used by the "runner" build system
 MAKE_ENV+=	NODE_BINARY=${LOCALBASE}/bin/node \
 		NODE_OPTIONS=--max-old-space-size=1024 \
@@ -69,6 +71,7 @@ MAKE_ENV+=	NODE_BINARY=${LOCALBASE}/bin/node \
 		UV_NO_BUILD_ISOLATION=1 \
 		UV_OFFLINE=1 \
 		out=${WRKSRC}/out
+
 # If RELEASE is unset the "runner" build system omits the
 # "--release" flag for cargo(1).
 .if !defined(WITH_DEBUG)
@@ -120,7 +123,7 @@ NPM_CACHE_SETUP_CMD=	${SH} -c "${NPM_CMDNAME} config set enableGlobalCache false
 # Should contain the most recent commit that reflects ${DISTVERSION} and must
 # be exactly 8 digits otherwise the check for newer versions won't work as
 # expected.
-_MY_BUILDHASH=	29bb700b
+_MY_BUILDHASH=	c06370ff
 # Remove ${CARGO_BUILD_TARGET} from ${CARGO_ENV} to avoid problems with
 # hardcoded paths as the "runner" build system expects its components
 # in ${WRKSRC}/out/rust/debug
