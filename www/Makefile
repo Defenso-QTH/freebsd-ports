@@ -607,6 +607,7 @@
     SUBDIR += osticket
     SUBDIR += ot-recorder
     SUBDIR += otrs
+    SUBDIR += outline
     SUBDIR += owncast
     SUBDIR += owncloud
     SUBDIR += p5-AMF-Perl
