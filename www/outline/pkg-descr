@@ -1,0 +1,8 @@
+Outline is a knowledge base and wiki for teams.  Documents are written in a
+collaborative real-time editor with Markdown shortcuts, organized into
+collections, and can be searched, shared and exported.  Users sign in
+through OpenID Connect, Google, Slack, Microsoft Entra ID or Discord, or
+by email.
+
+Outline stores its data in PostgreSQL and uses Redis for queues and
+real-time collaboration.

@@ -1,0 +1,49 @@
+#!/bin/sh
+
+# PROVIDE: outline
+# REQUIRE: LOGIN postgresql redis
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# outline_enable (bool):	Set to NO by default.
+#				Set it to YES to enable outline.
+# outline_user (str):		User to run outline as.  Default: outline
+# outline_group (str):		Group to run outline as.  Default: outline
+#
+# The configuration lives in %%ETCDIR%%/outline.env, which outline reads
+# itself.
+
+. /etc/rc.subr
+
+name=outline
+rcvar=outline_enable
+
+load_rc_config $name
+
+: ${outline_enable:="NO"}
+: ${outline_user:="outline"}
+: ${outline_group:="outline"}
+
+# The pidfile names the daemon(8) supervisor rather than node: stop then
+# waits until the supervisor has reaped node and removed the pidfile, so
+# that a restart does not find the old pid and refuse to start.
+pidfile="/var/run/${name}/${name}.pid"
+command="/usr/sbin/daemon"
+command_args="-f -P ${pidfile} -t ${name} -S -T ${name} \
+    %%LOCALBASE%%/bin/node build/server/index.js"
+required_files="%%ETCDIR%%/outline.env"
+# outline reads .env and the database migrations from the current directory
+outline_chdir="%%WWWDIR%%"
+outline_env="NODE_ENV=production HOME=/var/db/${name}"
+
+start_precmd="${name}_precmd"
+
+outline_precmd()
+{
+	install -d -o "${outline_user}" -g "${outline_group}" -m 750 \
+	    "/var/run/${name}"
+}
+
+run_rc_command "$1"
