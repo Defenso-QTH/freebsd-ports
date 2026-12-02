@@ -166,13 +166,15 @@ jobs:
       # the packages built weeks ago.  Counting packages per hash cannot
       # see this and points at whichever build happened to be largest.
       #
-      # Current pin: upstream f91f289727 (build of 2026-11-26), merged
+      # Current pin: upstream 9b148b6c06 (tree of 2026-11-28), merged
       # into this branch.  The hash histogram at the time:
       #
-      #   f91f289727  22875 pkgs  built 2026-11-26   <- newest, correct
-      #   839b87a836  15877 pkgs  built 2026-11-22
+      #   9b148b6c06  32985 pkgs  tree 2026-11-28   <- newest, correct
+      #   839b87a836   5614 pkgs  tree 2026-11-19
+      #   f91f289727    199 pkgs  tree 2026-11-24
       #
-      # The previous pin, e7b90946d5 (2026-11-04), carried only 8078
+      # The pin before, f91f289727, lasted from 2026-11-27 to 2026-12-02.
+      # The one before that, e7b90946d5 (2026-11-04), carried only 8078
       # packages against 20681 for the "dominant" ccd47a9adb of 10-23.
       #
       # The same mistake on the 2026-09-15 pin: the dominant e66ef70ebb

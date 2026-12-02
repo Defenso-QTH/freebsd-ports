@@ -358,9 +358,9 @@ woodpecker:*:408:408::0:0:Woodpecker CI:/var/db/woodpecker:/usr/sbin/nologin
 emfor:*:409:409::0:0:Emfor Daemon:/var/db/emfor:/usr/sbin/nologin
 seerr:*:410:410::0:0:Seerr Daemon:/nonexistent:/usr/sbin/nologin
 uhub:*:411:411::0:0:uHub ADC Daemon:/nonexistent:/usr/sbin/nologin
-outline:*:412:412::0:0:Outline Daemon:/nonexistent:/usr/sbin/nologin
-# free: 413
-# free: 414
+paseo-relay:*:412:412::0:0:Paseo relay:/nonexistent:/usr/sbin/nologin
+paseo-hub:*:413:413::0:0:Paseo Hub:/nonexistent:/usr/sbin/nologin
+outline:*:414:414::0:0:Outline Daemon:/nonexistent:/usr/sbin/nologin
 # free: 415
 # free: 416
 # free: 417
