@@ -353,9 +353,9 @@ woodpecker:*:408:
 emfor:*:409:
 seerr:*:410:
 uhub:*:411:
-outline:*:412:
-# free: 413
-# free: 414
+paseo-relay:*:412:
+paseo-hub:*:413:
+outline:*:414:
 # free: 415
 # free: 416
 # free: 417
