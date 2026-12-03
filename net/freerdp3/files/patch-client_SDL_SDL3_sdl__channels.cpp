@@ -1,6 +1,6 @@
 --- client/SDL/SDL3/sdl_channels.cpp.orig
 +++ client/SDL/SDL3/sdl_channels.cpp
-@@ -114,41 +114,49 @@ void sdl_OnChannelDisconnectedEventHandler(void* context, const ChannelDisconnec
+@@ -114,41 +114,52 @@ void sdl_OnChannelDisconnectedEventHandler(void* context, const ChannelDisconnec
  
  void sdl_OnUserNotificationEventHandler(void* context, const UserNotificationEventArgs* e)
  {
@@ -19,7 +19,7 @@
 -
 +	/* No message box: it would block the SDL main thread, which also draws the session and
 +	 * handles its input, until someone closes it, and nothing closes it when the operation
-+	 * ends.  Show the message in the window title instead and restore the title when the
++	 * ends.  Show a window the main loop keeps drawing instead, and close it when the
 +	 * notification is cancelled. */
  	struct userdata
  	{
@@ -61,13 +61,16 @@
 +	        {
 +		        auto ed = static_cast<struct userdata*>(userdata);
 +		        assert(ed);
-+		        auto window = ed->sdl->getFirstWindow();
-+		        if (window)
++		        auto& notification = ed->sdl->getNotification();
++		        if (ed->message.empty())
++			        notification.hide();
++		        else
 +		        {
-+			        auto title = ed->sdl->windowTitle();
-+			        if (!ed->message.empty())
-+				        title += " - " + ed->message;
-+			        std::ignore = SDL_SetWindowTitle(window->window(), title.c_str());
++			        auto window = ed->sdl->getFirstWindow();
++			        if (!notification.show("Security key", ed->message,
++			                               window ? window->window() : nullptr))
++				        WLog_Print(ed->sdl->getWLog(), WLOG_WARN,
++				                   "Failed to show the notification window");
 +		        }
 +		        delete ed;
 +	        },

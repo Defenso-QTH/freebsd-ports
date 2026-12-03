@@ -1,18 +1,26 @@
 --- client/SDL/SDL3/sdl_context.hpp.orig
 +++ client/SDL/SDL3/sdl_context.hpp
-@@ -154,6 +154,7 @@ class SdlContext
- 	[[nodiscard]] SdlWindow* getWindowForId(SDL_WindowID id);
- 	[[nodiscard]] bool allWindowsHidden() const;
- 	[[nodiscard]] SdlWindow* getFirstWindow();
-+	[[nodiscard]] std::string windowTitle() const;
+@@ -45,6 +45,7 @@
+ #include "sdl_wheel.hpp"
  
- 	[[nodiscard]] bool addDisplayWindow(SDL_DisplayID id);
- 	[[nodiscard]] bool removeDisplayWindow(SDL_DisplayID id);
-@@ -231,7 +232,6 @@ class SdlContext
- 	void deleteDisplay(SDL_DisplayID id);
+ #include "dialogs/sdl_connection_dialog_wrapper.hpp"
++#include "dialogs/sdl_notification_dialog.hpp"
  
- 	[[nodiscard]] bool createPrimary();
--	[[nodiscard]] std::string windowTitle() const;
- 	[[nodiscard]] bool waitForWindowsCreated();
+ class SdlContext
+ {
+@@ -168,6 +169,7 @@ class SdlContext
+ 	[[nodiscard]] SdlRail& getRailChannelContext();
  
- 	void sdl_client_cleanup(int exit_code, const std::string& error_msg);
+ 	[[nodiscard]] SdlConnectionDialogWrapper& getDialog();
++	[[nodiscard]] SdlNotificationDialog& getNotification();
+ 
+ 	[[nodiscard]] wLog* getWLog();
+ 
+@@ -291,6 +293,7 @@ class SdlContext
+ 	SdlRail _rail;
+ 
+ 	SdlConnectionDialogWrapper _dialog;
++	SdlNotificationDialog _notification;
+ 
+ 	std::map<SDL_DisplayID, rdpMonitor> _displays;
+ 	std::map<SDL_WindowID, SdlWindow> _windows;
