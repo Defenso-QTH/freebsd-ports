@@ -1,6 +1,6 @@
 --- client/SDL/SDL3/dialogs/sdl_notification_dialog.cpp.orig
 +++ client/SDL/SDL3/dialogs/sdl_notification_dialog.cpp
-@@ -0,0 +1,111 @@
+@@ -0,0 +1,108 @@
 +/**
 + * FreeRDP: A Remote Desktop Protocol Implementation
 + * SDL Client notification window
@@ -25,8 +25,10 @@
 +#include "sdl_notification_dialog.hpp"
 +
 +static const size_t window_width = 400;
-+static const size_t window_height = 100;
++/* Height of one line of text: the text is scaled to it, keeping its aspect ratio. */
++static const size_t line_height = 40;
 +static const float padding = 10.0f;
++static const size_t window_height = line_height + 2 * static_cast<size_t>(padding);
 +
 +SdlNotificationDialog::~SdlNotificationDialog()
 +{
@@ -51,14 +53,9 @@
 +			SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION, "[%s] SDL_SetWindowParent failed with %s",
 +			            __func__, SDL_GetError());
 +
-+		const SDL_FRect rect = { padding, padding, window_width - 2.0f * padding,
-+			                     window_height - 2.0f * padding };
++		/* Not wrapped: the wrapped rendering does not keep the aspect ratio of the text. */
++		const SDL_FRect rect = { padding, padding, window_width - 2.0f * padding, line_height };
 +		_text.emplace_back(_renderer, rect);
-+		if (!_text.back().set_wrap(true, window_width))
-+		{
-+			hide();
-+			return false;
-+		}
 +	}
 +	else if (!SDL_SetWindowTitle(_window.get(), title.c_str()))
 +		SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION, "[%s] SDL_SetWindowTitle failed with %s",
