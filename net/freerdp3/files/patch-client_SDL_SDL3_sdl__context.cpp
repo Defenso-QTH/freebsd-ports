@@ -1,6 +1,6 @@
 --- client/SDL/SDL3/sdl_context.cpp.orig
 +++ client/SDL/SDL3/sdl_context.cpp
-@@ -1231,6 +1231,49 @@
+@@ -1231,6 +1231,64 @@
  	return &_windows.begin()->second;
  }
  
@@ -23,28 +23,43 @@
 +		message = _notification;
 +	}
 +
-+	/* Restore the title the window had before the notification, if the window still exists. */
-+	if (_notificationWindow != 0)
++	if (message.empty())
 +	{
-+		auto window = SDL_GetWindowFromID(_notificationWindow);
-+		if (window)
-+			std::ignore = SDL_SetWindowTitle(window, _notificationSavedTitle.c_str());
++		/* Restore the title the window had before the first notification. */
++		if (_notificationWindow != 0)
++		{
++			auto window = SDL_GetWindowFromID(_notificationWindow);
++			if (window)
++				std::ignore = SDL_SetWindowTitle(window, _notificationSavedTitle.c_str());
++		}
 +		_notificationWindow = 0;
 +		_notificationSavedTitle.clear();
++		return;
 +	}
 +
-+	if (message.empty())
-+		return;
++	/* Save the title only for the first notification: a following one replaces the
++	 * message, the saved title stays the one to restore. */
++	if (_notificationWindow == 0)
++	{
++		auto window = getFirstWindow();
++		if (!window)
++			return;
 +
-+	auto window = getFirstWindow();
++		auto sdlWindow = window->window();
++		_notificationWindow = SDL_GetWindowID(sdlWindow);
++		_notificationSavedTitle = SDL_GetWindowTitle(sdlWindow);
++	}
++
++	auto window = SDL_GetWindowFromID(_notificationWindow);
 +	if (!window)
++	{
++		_notificationWindow = 0;
++		_notificationSavedTitle.clear();
 +		return;
++	}
 +
-+	auto sdlWindow = window->window();
-+	_notificationWindow = SDL_GetWindowID(sdlWindow);
-+	_notificationSavedTitle = SDL_GetWindowTitle(sdlWindow);
 +	const auto title = _notificationSavedTitle + " - " + message;
-+	std::ignore = SDL_SetWindowTitle(sdlWindow, title.c_str());
++	std::ignore = SDL_SetWindowTitle(window, title.c_str());
 +}
 +
  sdlDispContext& SdlContext::getDisplayChannelContext()
