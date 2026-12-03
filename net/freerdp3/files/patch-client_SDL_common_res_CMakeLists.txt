@@ -1,0 +1,11 @@
+--- client/SDL/common/res/CMakeLists.txt.orig
++++ client/SDL/common/res/CMakeLists.txt
+@@ -45,7 +45,7 @@
+ 
+ set(SRCS sdl_resource_manager.cpp sdl_resource_manager.hpp)
+ 
+-set(RES_SVG_FILES ${CMAKE_SOURCE_DIR}/resources/FreeRDP_Icon.svg ${CMAKE_SOURCE_DIR}/resources/icon_info.svg
++set(RES_SVG_FILES ${CMAKE_CURRENT_SOURCE_DIR}/FreeRDP_Icon.svg ${CMAKE_SOURCE_DIR}/resources/icon_info.svg
+                   ${CMAKE_SOURCE_DIR}/resources/icon_warning.svg ${CMAKE_SOURCE_DIR}/resources/icon_error.svg
+ )
+ 
