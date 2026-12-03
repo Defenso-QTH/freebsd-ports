@@ -1,6 +1,6 @@
 PORTNAME=	freerdp
 DISTVERSION=	3.34.1
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	net comms
 MASTER_SITES=	https://pub.freerdp.com/releases/:freerdp \
 		https://github.com/FreeRDP/FreeRDP/releases/download/${DISTVERSION}/:freerdp
@@ -293,6 +293,11 @@ CMAKE_ON+=	WITH_JSON_DISABLED
 CMAKE_OFF+=	WITH_AAD WITH_WINPR_JSON
 PLIST_SUB+=	JSON="@comment "
 .endif
+
+# Defenso logo in the SDL connection dialog instead of the FreeRDP one.
+# Only the compiled-in dialog resource changes, the desktop icon stays.
+post-patch:
+	${CP} ${FILESDIR}/sdl/FreeRDP_Icon.svg ${WRKSRC}/client/SDL/common/res/
 
 post-patch-GSM-on:
 	@${REINPLACE_CMD} -e 's|gsm/gsm.h|gsm.h|' \

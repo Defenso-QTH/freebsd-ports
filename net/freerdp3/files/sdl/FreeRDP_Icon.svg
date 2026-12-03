@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210"
+   height="210"
+   viewBox="-6.6675 -6.6675 68.8975 68.8975"
+   version="1.1"
+   id="svg1"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm" />
+  <defs
+     id="defs1">
+    <linearGradient
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-209.032,1788.39,1788.39,209.032,15411.4,12919.1)"
+       spreadMethod="pad"
+       id="linearGradient270">
+      <stop
+         style="stop-opacity:1;stop-color:#348e91"
+         offset="0"
+         id="stop269" />
+      <stop
+         style="stop-opacity:1;stop-color:#266181"
+         offset="1"
+         id="stop270" />
+    </linearGradient>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath270">
+      <path
+         d="m 15618.2,14403.4 v 259.7 l 110.9,21.6 49.7,169.4 -171.5,41.6 -73.1,-84 -224.9,129.9 36.8,106.8 -121.9,127.8 -121.8,-127.8 36.2,-105.2 -224.9,-129.9 -74.1,85.3 -171.6,-41.7 49.7,-169.3 109.3,-21.3 v -259.7 l -110.9,-21.6 -49.7,-169.3 171.5,-41.7 73.1,84 224.9,-129.8 -36.8,-106.9 121.8,-127.8 121.9,127.8 -36.3,105.3 224.9,129.8 74.2,-85.3 171.6,41.7 -49.8,169.3 z m -612.6,256.8 217,125.3 217,-125.3 v -250.6 l -217,-125.3 -217,125.3 z"
+         transform="translate(0,-2.5000001e-4)"
+         id="path270" />
+    </clipPath>
+  </defs>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g285"
+       transform="matrix(0.26458333,0,0,0.26458333,-427.04265,108.66219)"
+       inkscape:label="g285"
+       inkscape:export-filename="g285.svg"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96">
+      <path
+         id="path269"
+         d="m 15618.2,14403.4 v 259.7 l 110.9,21.6 49.7,169.4 -171.5,41.6 -73.1,-84 -224.9,129.9 36.8,106.8 -121.9,127.8 -121.8,-127.8 36.2,-105.2 -224.9,-129.9 -74.1,85.3 -171.6,-41.7 49.7,-169.3 109.3,-21.3 v -259.7 l -110.9,-21.6 -49.7,-169.3 171.5,-41.7 73.1,84 224.9,-129.8 -36.8,-106.9 121.8,-127.8 121.9,127.8 -36.3,105.3 224.9,129.8 74.2,-85.3 171.6,41.7 -49.8,169.3 z m -612.6,256.8 217,125.3 217,-125.3 v -250.6 l -217,-125.3 -217,125.3 v 250.6"
+         style="display:inline;fill:url(#linearGradient270);fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,-310.66043,1632.0215)"
+         clip-path="url(#clipPath270)" />
+      <path
+         id="path271"
+         d="m 1719.0195,-410.07175 -3.7467,2.16 -82.9199,47.86666 -3.7334,2.16 v 4.32 95.74667 4.32 l 3.7334,2.16 82.9199,47.87999 3.7467,2.14667 3.7333,-2.14667 82.92,-47.87999 3.7467,-2.16 v -4.32 -95.74667 -4.32 l -3.7467,-2.16 -82.92,-47.86666 z m -82.92,152.25333 v -95.74667 l 82.92,-47.88 82.92,47.88 v 95.74667 l -82.92,47.87999 -82.92,-47.87999"
+         style="display:inline;fill:#358f91;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.133333"
+         inkscape:label="path271" />
+    </g>
+  </g>
+</svg>
