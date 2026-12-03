@@ -1,14 +1,6 @@
 --- client/SDL/SDL3/sdl_context.cpp.orig
 +++ client/SDL/SDL3/sdl_context.cpp
-@@ -176,6 +176,7 @@
- void SdlContext::cleanup()
- {
- 	std::unique_lock lock(_critical);
-+	_notificationDialog.hide();
- 	_windows.clear();
- 	_dialog.destroy();
- 	_primary.reset();
-@@ -1231,6 +1232,36 @@
+@@ -1231,6 +1231,49 @@
  	return &_windows.begin()->second;
  }
  
@@ -31,29 +23,30 @@
 +		message = _notification;
 +	}
 +
-+	if (message.empty())
++	/* Restore the title the window had before the notification, if the window still exists. */
++	if (_notificationWindow != 0)
 +	{
-+		_notificationDialog.hide();
-+		return;
++		auto window = SDL_GetWindowFromID(_notificationWindow);
++		if (window)
++			std::ignore = SDL_SetWindowTitle(window, _notificationSavedTitle.c_str());
++		_notificationWindow = 0;
++		_notificationSavedTitle.clear();
 +	}
 +
++	if (message.empty())
++		return;
++
 +	auto window = getFirstWindow();
-+	if (!_notificationDialog.show("Security key", message, window ? window->window() : nullptr))
-+		WLog_Print(_log, WLOG_WARN, "Failed to show the notification window");
++	if (!window)
++		return;
++
++	auto sdlWindow = window->window();
++	_notificationWindow = SDL_GetWindowID(sdlWindow);
++	_notificationSavedTitle = SDL_GetWindowTitle(sdlWindow);
++	const auto title = _notificationSavedTitle + " - " + message;
++	std::ignore = SDL_SetWindowTitle(sdlWindow, title.c_str());
 +}
 +
  sdlDispContext& SdlContext::getDisplayChannelContext()
  {
  	return _disp;
-@@ -1254,6 +1285,11 @@
- SdlConnectionDialogWrapper& SdlContext::getDialog()
- {
- 	return _dialog;
-+}
-+
-+SdlNotificationDialog& SdlContext::getNotification()
-+{
-+	return _notificationDialog;
- }
- 
- wLog* SdlContext::getWLog()

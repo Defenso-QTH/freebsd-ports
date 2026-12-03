@@ -1,34 +1,18 @@
 --- client/SDL/SDL3/sdl_context.hpp.orig
 +++ client/SDL/SDL3/sdl_context.hpp
-@@ -45,6 +45,7 @@
- #include "sdl_wheel.hpp"
- 
- #include "dialogs/sdl_connection_dialog_wrapper.hpp"
-+#include "dialogs/sdl_notification_dialog.hpp"
- 
- class SdlContext
- {
-@@ -155,6 +156,11 @@
+@@ -155,6 +155,11 @@
  	[[nodiscard]] bool allWindowsHidden() const;
  	[[nodiscard]] SdlWindow* getFirstWindow();
  
-+	/** Shows message in the notification window, or closes that window when message is
-+	 * empty.  Can be called from any thread, the window changes on the main thread.
++	/** Shows message in the title of the first session window, or restores that title when
++	 * message is empty.  Can be called from any thread, the title changes on the main thread.
 +	 */
 +	[[nodiscard]] bool setNotification(const std::string& message);
 +
  	[[nodiscard]] bool addDisplayWindow(SDL_DisplayID id);
  	[[nodiscard]] bool removeDisplayWindow(SDL_DisplayID id);
  	[[nodiscard]] bool detectDisplays();
-@@ -168,6 +174,7 @@
- 	[[nodiscard]] SdlRail& getRailChannelContext();
- 
- 	[[nodiscard]] SdlConnectionDialogWrapper& getDialog();
-+	[[nodiscard]] SdlNotificationDialog& getNotification();
- 
- 	[[nodiscard]] wLog* getWLog();
- 
-@@ -291,6 +298,11 @@
+@@ -291,6 +296,13 @@
  	SdlRail _rail;
  
  	SdlConnectionDialogWrapper _dialog;
@@ -36,7 +20,9 @@
 +	void updateNotification();
 +	std::mutex _notificationLock;
 +	std::string _notification; /* under _notificationLock */
-+	SdlNotificationDialog _notificationDialog;
++	/* main thread only: the window showing the notification, and its title before that */
++	SDL_WindowID _notificationWindow = 0;
++	std::string _notificationSavedTitle;
  
  	std::map<SDL_DisplayID, rdpMonitor> _displays;
  	std::map<SDL_WindowID, SdlWindow> _windows;
