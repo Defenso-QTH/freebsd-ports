@@ -30,7 +30,7 @@
 -		uint32_t timeoutMS = 0;
 -	};
 +		message = e->message;
-+		WLog_Print(sdl->getWLog(), WLOG_INFO, "[%s] %s", e->e.Sender, e->message);
++		WLog_Print(sdl->getWLog(), WLOG_DEBUG, "[%s] %s", e->e.Sender, e->message);
 +	}
  
 -	auto ud = new struct userdata;
