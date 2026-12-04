@@ -476,7 +476,6 @@
     SUBDIR += clixon
     SUBDIR += clojure-cider
     SUBDIR += clthreads
-    SUBDIR += cltune
     SUBDIR += clxclient
     SUBDIR += cmake
     SUBDIR += cmake-core
@@ -528,7 +527,6 @@
     SUBDIR += cppi
     SUBDIR += cppinsights
     SUBDIR += cpplint
-    SUBDIR += cpprestsdk
     SUBDIR += cpptest
     SUBDIR += cppunit
     SUBDIR += cpputest
@@ -1176,7 +1174,6 @@
     SUBDIR += kcachegrind
     SUBDIR += kconfig-frontends
     SUBDIR += kcov
-    SUBDIR += kdbg
     SUBDIR += kde-dev-scripts
     SUBDIR += kde-dev-utils
     SUBDIR += kdesdk
@@ -1283,7 +1280,6 @@
     SUBDIR += libantlr4
     SUBDIR += libappindicator
     SUBDIR += libaravis
-    SUBDIR += libarea
     SUBDIR += libarena
     SUBDIR += libassa
     SUBDIR += libassetml
@@ -1331,7 +1327,6 @@
     SUBDIR += libdatrie
     SUBDIR += libdbusmenu
     SUBDIR += libdbusmenu-lxqt
-    SUBDIR += libdbusmenu-qt
     SUBDIR += libddoc
     SUBDIR += libddwaf
     SUBDIR += libdex
@@ -1357,7 +1352,6 @@
     SUBDIR += libestr
     SUBDIR += libev
     SUBDIR += libevdev
-    SUBDIR += libevdevplus
     SUBDIR += libevent
     SUBDIR += libevent-devel
     SUBDIR += libevt
@@ -1482,7 +1476,6 @@
     SUBDIR += libqcow
     SUBDIR += libqsbr
     SUBDIR += libqt6xdg
-    SUBDIR += libqtxdg
     SUBDIR += libr3
     SUBDIR += librashader
     SUBDIR += librcc
@@ -1544,7 +1537,6 @@
     SUBDIR += libublio
     SUBDIR += libubox
     SUBDIR += libudev-devd
-    SUBDIR += libuinputplus
     SUBDIR += libuiohook
     SUBDIR += libukcprog
     SUBDIR += libunicode
@@ -1647,6 +1639,7 @@
     SUBDIR += lldb-mi
     SUBDIR += llnextgen
     SUBDIR += llvm
+    SUBDIR += llvm-apple
     SUBDIR += llvm-cheri
     SUBDIR += llvm-cheriot
     SUBDIR += llvm-devel
@@ -1715,13 +1708,11 @@
     SUBDIR += lua-stdlib-debug
     SUBDIR += lua-stdlib-normalize
     SUBDIR += lua-sysctl
-    SUBDIR += luabind
     SUBDIR += luafilesystem
     SUBDIR += lutok
     SUBDIR += luv
     SUBDIR += lwgrp
     SUBDIR += lwp
-    SUBDIR += lxqt-build-tools
     SUBDIR += lxqt2-build-tools
     SUBDIR += lyra
     SUBDIR += m17n-db
@@ -4610,6 +4601,7 @@
     SUBDIR += py-aws-sam-translator
     SUBDIR += py-aws-xray-sdk
     SUBDIR += py-awscli
+    SUBDIR += py-awscli2
     SUBDIR += py-awscrt
     SUBDIR += py-azure-ai-agents
     SUBDIR += py-azure-ai-projects
@@ -5427,6 +5419,7 @@
     SUBDIR += py-lazr.uri
     SUBDIR += py-lazy
     SUBDIR += py-lazy-object-proxy
+    SUBDIR += py-lazy-importer
     SUBDIR += py-lazy_imports
     SUBDIR += py-lazy_loader
     SUBDIR += py-lazyarray
@@ -5459,6 +5452,7 @@
     SUBDIR += py-localstack
     SUBDIR += py-localstack-client
     SUBDIR += py-localstack-core
+    SUBDIR += py-localstub
     SUBDIR += py-locket
     SUBDIR += py-lockfile
     SUBDIR += py-logan
@@ -6688,7 +6682,7 @@
     SUBDIR += pylyzer
     SUBDIR += pymsteams
     SUBDIR += pyobfuscate
-    SUBDIR += pyotherside-qt5
+    SUBDIR += pyotherside
     SUBDIR += pyside6
     SUBDIR += pyside6-tools
     SUBDIR += pystring
@@ -6703,7 +6697,6 @@
     SUBDIR += qschematic
     SUBDIR += qscintilla2
     SUBDIR += qscintilla2-designerplugin
-    SUBDIR += qt-maybe
     SUBDIR += qt5
     SUBDIR += qt5-assistant
     SUBDIR += qt5-buildtools
@@ -6742,6 +6735,7 @@
     SUBDIR += qtcreator
     SUBDIR += qtutilities
     SUBDIR += quantum
+    SUBDIR += queue
     SUBDIR += quickcheck++
     SUBDIR += quickcpplib
     SUBDIR += quill
@@ -8854,7 +8848,6 @@
     SUBDIR += stringencoders
     SUBDIR += stringzilla
     SUBDIR += stuffbin
-    SUBDIR += stxxl
     SUBDIR += stylua
     SUBDIR += styx
     SUBDIR += subprocess

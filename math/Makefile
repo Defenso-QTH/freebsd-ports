@@ -250,16 +250,13 @@
     SUBDIR += cimod
     SUBDIR += clad
     SUBDIR += clasp
-    SUBDIR += clblas
     SUBDIR += clblast
-    SUBDIR += clfft
     SUBDIR += clingcon
     SUBDIR += clingo
     SUBDIR += cliquer
     SUBDIR += cln
     SUBDIR += cloog
     SUBDIR += clp
-    SUBDIR += clrng
     SUBDIR += cm
     SUBDIR += cmh
     SUBDIR += cminpack
@@ -678,6 +675,7 @@
     SUBDIR += octave-forge-pkg-octave-doc
     SUBDIR += octave-forge-plot
     SUBDIR += octave-forge-ponchon-savarit
+    SUBDIR += octave-forge-praxo-core
     SUBDIR += octave-forge-prompt
     SUBDIR += octave-forge-psychrometrics
     SUBDIR += octave-forge-pythonic
@@ -714,7 +712,6 @@
     SUBDIR += octave-forge-zenity
     SUBDIR += octave-forge-zeromq
     SUBDIR += octomap
-    SUBDIR += ogdf
     SUBDIR += oink
     SUBDIR += oleo
     SUBDIR += omacalc
