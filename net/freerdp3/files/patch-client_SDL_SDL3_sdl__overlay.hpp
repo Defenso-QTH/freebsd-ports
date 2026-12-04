@@ -1,6 +1,18 @@
 --- client/SDL/SDL3/sdl_overlay.hpp.orig
 +++ client/SDL/SDL3/sdl_overlay.hpp
-@@ -54,6 +54,14 @@
+@@ -41,7 +41,10 @@
+  *
+  * The client's runtime statistics are read once a second on the session thread, by a FreeRDP
+  * timer that runs only while the overlay shows, and drawn on SDL's thread over the picture,
+- * never into it: the session's size and picture do not change. Off, nothing runs. */
++ * never into it: the session's size and picture do not change. Off, nothing runs.
++ *
++ * It also draws a notification, such as a request to touch the security key, in the middle of
++ * the window until the notification ends, whether the stats show or not. */
+ class SdlOverlay
+ {
+   public:
+@@ -54,6 +57,14 @@
  
  	[[nodiscard]] bool visible() const;
  
@@ -15,7 +27,7 @@
  	/** SDL's thread: show or hide. Shown before the session connects, it starts with it. */
  	[[nodiscard]] bool show(bool on);
  
-@@ -94,6 +102,7 @@
+@@ -94,6 +105,7 @@
  	std::vector<sdl::overlay::Row> _client;
  	std::vector<sdl::overlay::Row> _left;
  	std::vector<sdl::overlay::Row> _right;
@@ -23,11 +35,11 @@
  	uint64_t _generation = 0;
  };
  
-@@ -123,13 +132,16 @@
+@@ -123,13 +135,16 @@
  	[[nodiscard]] bool rebuild(const SdlOverlay& overlay, float scale);
  	[[nodiscard]] std::vector<Cell> cells(const std::vector<sdl::overlay::Row>& rows);
  	void drawPanel(const std::vector<Cell>& list, const sdl::overlay::Box& where);
-+	void drawNotification(int width, int height);
++	void drawNotification(const sdl::overlay::Layout& panels, int width, int height);
  	[[nodiscard]] SDL_FPoint panelSize(const std::vector<Cell>& list, float& labelWidth) const;
  
  	SDL_Renderer* _renderer;

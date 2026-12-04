@@ -55,7 +55,7 @@
  	constexpr float points = 13.0F;
 -	if (!_font)
 +	constexpr float notificationPoints = 22.0F;
-+	for (auto font :
++	for (const auto& font :
 +	     { std::make_pair(&_font, points), std::make_pair(&_notificationFont, notificationPoints) })
  	{
 -		auto ops = SDL3ResourceManager::get(SDLResourceManager::typeFonts(),
@@ -104,11 +104,11 @@
  	_scale = scale;
  	_generation = overlay.generation();
  	return true;
-@@ -394,6 +435,29 @@
+@@ -394,6 +435,26 @@
  	}
  }
  
-+void SdlOverlayPainter::drawNotification(int width, int height)
++void SdlOverlayPainter::drawNotification(const sdl::overlay::Layout& panels, int width, int height)
 +{
 +	if (!_notification)
 +		return;
@@ -118,14 +118,11 @@
 +	if (!TTF_GetTextSize(_notification, &w, &h))
 +		return;
 +
-+	/* In the middle of the window, where it is seen. On whole pixels: the glyphs come from a
-+	 * texture, drawn between pixels they are filtered and blur. */
 +	const float pad = std::round(16.0F * _scale);
-+	const float boxWidth = static_cast<float>(w) + 2.0F * pad;
-+	const float boxHeight = static_cast<float>(h) + 2.0F * pad;
-+	const SDL_FRect box = { std::round((static_cast<float>(width) - boxWidth) / 2.0F),
-+		                    std::round((static_cast<float>(height) - boxHeight) / 2.0F), boxWidth,
-+		                    boxHeight };
++	const auto where = sdl::overlay::notification(
++	    static_cast<float>(w) + (2.0F * pad), static_cast<float>(h) + (2.0F * pad),
++	    static_cast<float>(width), static_cast<float>(height), panels, 12.0F * _scale);
++	const SDL_FRect box = { where.x, where.y, where.w, where.h };
 +	std::ignore = SDL_SetRenderDrawColor(_renderer, 0x10, 0x14, 0x18, 0xFF);
 +	std::ignore = SDL_RenderFillRect(_renderer, &box);
 +	std::ignore = TTF_DrawRendererText(_notification, box.x + pad, box.y + pad);
@@ -134,11 +131,11 @@
  void SdlOverlayPainter::draw(const SdlOverlay& overlay, int width, int height, float scale)
  {
  	if ((scale <= 0.0F) || (width <= 0) || (height <= 0))
-@@ -420,6 +484,7 @@
+@@ -420,6 +481,7 @@
  	                                        static_cast<float>(width), 12.0F * _scale);
  	drawPanel(_left, where.left);
  	drawPanel(_right, where.right);
-+	drawNotification(width, height);
++	drawNotification(where, width, height);
  
  	std::ignore = SDL_SetRenderDrawBlendMode(_renderer, mode);
  	std::ignore = SDL_SetRenderDrawColor(_renderer, r, g, b, a);
