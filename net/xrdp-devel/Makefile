@@ -1,6 +1,7 @@
 PORTNAME=	xrdp
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.10.80.b20261204
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	net
 PKGNAMESUFFIX=	-devel
@@ -112,7 +113,14 @@ post-patch:
 		-e "s|^LogFile=xrdp-sesman\.log|LogFile=xrdp-sesman${PKGNAMESUFFIX}.log|" \
 		${WRKSRC}/sesman/sesman.ini.in
 	${REINPLACE_CMD} -e "s|^LogFile=xrdp\.log|LogFile=xrdp${PKGNAMESUFFIX}.log|" \
+		-e "s|^runtime_user=xrdp|runtime_user=_xrdp|" \
+		-e "s|^runtime_group=xrdp|runtime_group=_xrdp|" \
 		${WRKSRC}/xrdp/xrdp.ini.in
+# xrdp runs as _xrdp (runtime_user, on by default since upstream 88bf964c)
+# and has to enter the session socket directories: see xrdp.ini(5)
+	${REINPLACE_CMD} -e "s|^SessionSockdirGroup=root|SessionSockdirGroup=_xrdp|" \
+		-e "s|^#SessionSockdirGroup=xrdp|#SessionSockdirGroup=root|" \
+		${WRKSRC}/sesman/sesman.ini.in
 
 post-install:
 	${INSTALL_SCRIPT} ${FILESDIR}/startwm.sh ${STAGEDIR}${ETCDIR}
