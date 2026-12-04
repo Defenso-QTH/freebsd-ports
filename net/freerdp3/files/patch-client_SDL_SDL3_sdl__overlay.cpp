@@ -104,7 +104,7 @@
  	_scale = scale;
  	_generation = overlay.generation();
  	return true;
-@@ -394,6 +435,27 @@
+@@ -394,6 +435,29 @@
  	}
  }
  
@@ -118,12 +118,14 @@
 +	if (!TTF_GetTextSize(_notification, &w, &h))
 +		return;
 +
-+	/* in the middle of the window, where it is seen */
-+	const float pad = 16.0F * _scale;
++	/* In the middle of the window, where it is seen. On whole pixels: the glyphs come from a
++	 * texture, drawn between pixels they are filtered and blur. */
++	const float pad = std::round(16.0F * _scale);
 +	const float boxWidth = static_cast<float>(w) + 2.0F * pad;
 +	const float boxHeight = static_cast<float>(h) + 2.0F * pad;
-+	const SDL_FRect box = { (static_cast<float>(width) - boxWidth) / 2.0F,
-+		                    (static_cast<float>(height) - boxHeight) / 2.0F, boxWidth, boxHeight };
++	const SDL_FRect box = { std::round((static_cast<float>(width) - boxWidth) / 2.0F),
++		                    std::round((static_cast<float>(height) - boxHeight) / 2.0F), boxWidth,
++		                    boxHeight };
 +	std::ignore = SDL_SetRenderDrawColor(_renderer, 0x10, 0x14, 0x18, 0xD0);
 +	std::ignore = SDL_RenderFillRect(_renderer, &box);
 +	std::ignore = TTF_DrawRendererText(_notification, box.x + pad, box.y + pad);
@@ -132,7 +134,7 @@
  void SdlOverlayPainter::draw(const SdlOverlay& overlay, int width, int height, float scale)
  {
  	if ((scale <= 0.0F) || (width <= 0) || (height <= 0))
-@@ -420,6 +482,7 @@
+@@ -420,6 +484,7 @@
  	                                        static_cast<float>(width), 12.0F * _scale);
  	drawPanel(_left, where.left);
  	drawPanel(_right, where.right);
