@@ -1,7 +1,7 @@
-TIMESTAMP = 1777275232
-SHA256 (xrdp/neutrinolabs-xorgxrdp-v0.10.80.b20260203-7abffbf_GH0.tar.gz) = a8c169cb2339c6ef2d51434b577ea827710405278b244c5c820a7e8977e6afb4
-SIZE (xrdp/neutrinolabs-xorgxrdp-v0.10.80.b20260203-7abffbf_GH0.tar.gz) = 134673
-SHA256 (xrdp/neutrinolabs-xrdp-4d9dde8_GH0.tar.gz) = f5655834cfe46fe2511116e560c5c4cf4ea464103415ba26f16cf9ab9563d5fe
-SIZE (xrdp/neutrinolabs-xrdp-4d9dde8_GH0.tar.gz) = 1282002
-SHA256 (xrdp/406.patch) = be6a29b16265585ffb465fb8dc2b4275fde0f941b20e7437e9c409b654750858
-SIZE (xrdp/406.patch) = 4941
+TIMESTAMP = 1796397018
+SHA256 (xrdp/neutrinolabs-xorgxrdp-v0.10.80.b20261005-59d0735_GH0.tar.gz) = 791b4600e91d6095f69a1ca4c6688904b88c52d6fc9b7ae4bfe8f84988982d78
+SIZE (xrdp/neutrinolabs-xorgxrdp-v0.10.80.b20261005-59d0735_GH0.tar.gz) = 138907
+SHA256 (xrdp/neutrinolabs-xrdp-6afb39b2_GH0.tar.gz) = b414c4ec827924446e28aa946766bb7ed2dd5de670f2ab8d0611beadb43aa9e9
+SIZE (xrdp/neutrinolabs-xrdp-6afb39b2_GH0.tar.gz) = 2304767
+SHA256 (xrdp/406.patch) = 4acc0d0ac2207ea134f713fefd44649c46f913f22a84a4bfaf048a8bd81c8dc5
+SIZE (xrdp/406.patch) = 4093
