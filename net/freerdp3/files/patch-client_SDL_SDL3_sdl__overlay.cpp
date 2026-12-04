@@ -126,7 +126,7 @@
 +	const SDL_FRect box = { std::round((static_cast<float>(width) - boxWidth) / 2.0F),
 +		                    std::round((static_cast<float>(height) - boxHeight) / 2.0F), boxWidth,
 +		                    boxHeight };
-+	std::ignore = SDL_SetRenderDrawColor(_renderer, 0x10, 0x14, 0x18, 0xD0);
++	std::ignore = SDL_SetRenderDrawColor(_renderer, 0x10, 0x14, 0x18, 0xFF);
 +	std::ignore = SDL_RenderFillRect(_renderer, &box);
 +	std::ignore = TTF_DrawRendererText(_notification, box.x + pad, box.y + pad);
 +}
