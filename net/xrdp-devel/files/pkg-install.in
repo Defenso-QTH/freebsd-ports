@@ -34,6 +34,14 @@ case $2 in
         do
             [ -e "${f}" ] || cp -n "${f}.sample" "${f}"
         done
+
+        # xrdp reads them after dropping its privileges to runtime_user
+        # and runtime_group (_xrdp): see xrdp-chkpriv
+        for f in "$RSAKEYS" "$PRIVATEKEY" "$CERTIFICATE" \
+            "$RSAKEYS".sample "$PRIVATEKEY".sample "$CERTIFICATE".sample
+        do
+            [ -e "${f}" ] && chgrp _xrdp "${f}" && chmod 640 "${f}"
+        done
         ;;
     *)
         echo "usage: $0 distname { PRE-INSTALL | POST-INSTALL }" >&2
