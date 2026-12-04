@@ -1,7 +1,6 @@
 PORTNAME=	xrdp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.80.b20260702
-PORTREVISION=	4
+DISTVERSION=	0.10.80.b20261204
 PORTEPOCH=	1
 CATEGORIES=	net
 PKGNAMESUFFIX=	-devel
@@ -25,8 +24,9 @@ USES=		autoreconf:build compiler:c11 cpe jpeg libtool localbase \
 		pkgconfig ssl xorg
 CPE_VENDOR=	neutrinolabs
 USE_GITHUB=	yes
-GH_ACCOUNT=	neutrinolabs
-GH_TAGNAME=	3af31df3
+# Defenso fork: upstream devel 6afb39b2 + WebAuthn redirection (branch webauthn)
+GH_ACCOUNT=	Defenso-QTH
+GH_TAGNAME=	2bae664a
 GH_TUPLE=	neutrinolabs:librfxcodec:0badc06:librfxcodec/librfxcodec \
 		neutrinolabs:libpainter:379b8fb:libpainter/libpainter
 USE_LDCONFIG=	${PREFIX}/lib/xrdp
@@ -53,8 +53,8 @@ ETCDIR=		${PREFIX}/etc/${PORTNAME}${PKGNAMESUFFIX}
 SUB_FILES=	pkg-deinstall pkg-install pkg-message
 SUB_LIST=	OPENSSLBASE=${OPENSSLBASE}
 
-OPTIONS_DEFINE=			DEBUG FUSE IPV6
-OPTIONS_DEFAULT=		FDKAAC OPENH264 OPUS X264
+OPTIONS_DEFINE=			DEBUG FUSE IPV6 WEBAUTHN
+OPTIONS_DEFAULT=		FDKAAC OPENH264 OPUS WEBAUTHN X264
 OPTIONS_GROUP=			AUDIO_CODEC VIDEO_CODEC
 OPTIONS_GROUP_AUDIO_CODEC=	FDKAAC MP3LAME OPUS
 OPTIONS_GROUP_VIDEO_CODEC=	OPENH264 X264
@@ -63,6 +63,7 @@ FUSE_DESC=			Enable drive redirection via FUSE (experimental)
 MP3LAME_DESC=			Enable MP3 Lame for audio redirection
 OPENH264_DESC=			H.264 video codec support via OpenH264
 OPUS_DESC=			Enable Opus for audio redirection
+WEBAUTHN_DESC=			WebAuthn/FIDO2 redirection (MS-RDPEWA, cuse)
 
 DEBUG_CONFIGURE_ENABLE=		devel-debug devel-logging
 FDKAAC_LIB_DEPENDS=		libfdk-aac.so:audio/fdk-aac
@@ -76,6 +77,13 @@ OPENH264_LIB_DEPENDS=		libopenh264.so:multimedia/openh264
 OPENH264_CONFIGURE_ENABLE=	openh264
 OPUS_LIB_DEPENDS=		libopus.so:audio/opus
 OPUS_CONFIGURE_ENABLE=		opus
+WEBAUTHN_LIB_DEPENDS=		libcbor.so:devel/libcbor
+WEBAUTHN_CONFIGURE_ENABLE=	webauthn
+WEBAUTHN_PLIST_FILES=		bin/xrdp-webauthn \
+				etc/rc.d/xrdp_webauthnd \
+				sbin/xrdp-webauthnd \
+				share/man/man1/xrdp-webauthn.1.gz \
+				share/man/man8/xrdp-webauthnd.8.gz
 X264_LIB_DEPENDS=		libx264.so:multimedia/libx264
 X264_CONFIGURE_ENABLE=		x264
 
@@ -108,6 +116,11 @@ post-patch:
 
 post-install:
 	${INSTALL_SCRIPT} ${FILESDIR}/startwm.sh ${STAGEDIR}${ETCDIR}
+
+post-install-WEBAUTHN-on:
+	${MKDIR} ${STAGEDIR}${PREFIX}/etc/rc.d
+	${INSTALL_SCRIPT} ${WRKSRC}/webauthn/xrdp_webauthnd \
+		${STAGEDIR}${PREFIX}/etc/rc.d
 
 post-stage:
 	@${RM} ${STAGEDIR}${ETCDIR}/rsakeys.ini
