@@ -11,6 +11,12 @@
 # export GTK_IM_MODULE=fcitx
 # export XMODIFIERS=@im=fcitx
 
+#### WebAuthn redirection: lets programs in the session use the security key
+#### of the RDP client (needs xrdp_webauthnd_enable=YES, see xrdp-webauthn(1))
+if command -v xrdp-webauthn >/dev/null 2>&1; then
+	xrdp-webauthn &
+fi
+
 #### start desktop environment
 # exec gnome-session
 # exec mate-session
