@@ -1,9 +1,24 @@
 --- client/SDL/SDL3/sdl_context.cpp.orig
 +++ client/SDL/SDL3/sdl_context.cpp
-@@ -1231,6 +1231,64 @@
- 	return &_windows.begin()->second;
+@@ -1098,10 +1098,10 @@
+ 	if (on || !isConnected())
+ 		return true;
+ 
+-	/* hidden: present the picture once without it */
++	/* hidden: present the picture once without it, with a notification if there is one */
+ 	auto window = overlayWindow();
+ 	if (window)
+-		window->updateSurface();
++		window->updateSurface(&_overlay);
+ 	return true;
  }
  
+@@ -1229,6 +1229,71 @@
+ 	if (_windows.empty())
+ 		return nullptr;
+ 	return &_windows.begin()->second;
++}
++
 +bool SdlContext::setNotification(const std::string& message)
 +{
 +	{
@@ -22,6 +37,13 @@
 +		std::scoped_lock lock(_notificationLock);
 +		message = _notification;
 +	}
++
++	/* Also over the session picture, where the user looks; RemoteApp windows are the
++	 * server's, so there only the title shows it. */
++	_overlay.setNotification(message);
++	auto overlay = overlayWindow();
++	if (overlay && isConnected())
++		overlay->updateSurface(&_overlay);
 +
 +	if (message.empty())
 +	{
@@ -60,8 +82,6 @@
 +
 +	const auto title = _notificationSavedTitle + " - " + message;
 +	std::ignore = SDL_SetWindowTitle(window, title.c_str());
-+}
-+
+ }
+ 
  sdlDispContext& SdlContext::getDisplayChannelContext()
- {
- 	return _disp;
