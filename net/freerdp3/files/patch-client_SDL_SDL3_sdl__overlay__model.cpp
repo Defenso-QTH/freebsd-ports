@@ -8,12 +8,10 @@
  #include <cstdio>
  #include <cstring>
  #include <sstream>
-@@ -234,6 +235,28 @@
- 		if (hasLeft && (margin + leftWidth + margin + rightWidth + margin > width))
- 			l.right.y = margin + leftHeight + margin;
+@@ -236,6 +237,28 @@ namespace sdl::overlay
  		return l;
-+	}
-+
+ 	}
+ 
 +	static bool overlaps(const Box& a, const Box& b)
 +	{
 +		return (a.w > 0) && (a.h > 0) && (b.w > 0) && (b.h > 0) && (a.x < b.x + b.w) &&
@@ -34,6 +32,8 @@
 +		if (y + h <= height)
 +			box.y = y;
 +		return box;
- 	}
- 
++	}
++
  	std::string buildSummary(const char* config)
+ 	{
+ 		if (!config)

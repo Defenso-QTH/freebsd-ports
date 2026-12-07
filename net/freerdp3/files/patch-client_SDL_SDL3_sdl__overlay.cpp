@@ -1,6 +1,6 @@
 --- client/SDL/SDL3/sdl_overlay.cpp.orig
 +++ client/SDL/SDL3/sdl_overlay.cpp
-@@ -116,9 +116,29 @@
+@@ -116,9 +116,29 @@ bool SdlOverlay::visible() const
  	return _visible;
  }
  
@@ -30,7 +30,7 @@
  	if (!on || !_sdl->isConnected())
  		return true;
  	return arm();
-@@ -273,6 +293,8 @@
+@@ -273,6 +293,8 @@ SdlOverlayPainter::~SdlOverlayPainter()
  	clear();
  	if (_font)
  		TTF_CloseFont(_font);
@@ -39,7 +39,7 @@
  	if (_engine)
  		TTF_DestroyRendererTextEngine(_engine);
  }
-@@ -290,6 +312,9 @@
+@@ -290,6 +312,9 @@ void SdlOverlayPainter::clear()
  		}
  		list->clear();
  	}
@@ -49,7 +49,7 @@
  }
  
  std::vector<SdlOverlayPainter::Cell>
-@@ -322,25 +347,41 @@
+@@ -322,25 +347,41 @@ bool SdlOverlayPainter::rebuild(const SdlOverlay& overlay, float scale)
  		return false;
  
  	constexpr float points = 13.0F;
@@ -104,7 +104,7 @@
  	_scale = scale;
  	_generation = overlay.generation();
  	return true;
-@@ -394,6 +435,26 @@
+@@ -394,6 +435,26 @@ void SdlOverlayPainter::drawPanel(const std::vector<Cell>& list, const sdl::over
  	}
  }
  
@@ -131,7 +131,7 @@
  void SdlOverlayPainter::draw(const SdlOverlay& overlay, int width, int height, float scale)
  {
  	if ((scale <= 0.0F) || (width <= 0) || (height <= 0))
-@@ -420,6 +481,7 @@
+@@ -420,6 +481,7 @@ void SdlOverlayPainter::draw(const SdlOverlay& overlay, int width, int height, f
  	                                        static_cast<float>(width), 12.0F * _scale);
  	drawPanel(_left, where.left);
  	drawPanel(_right, where.right);
