@@ -1,7 +1,6 @@
 PORTNAME=	xrdp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.80.b20261204
-PORTREVISION=	1
+DISTVERSION=	0.10.80.b20261207
 PORTEPOCH=	1
 CATEGORIES=	net
 PKGNAMESUFFIX=	-devel
@@ -27,7 +26,7 @@ CPE_VENDOR=	neutrinolabs
 USE_GITHUB=	yes
 # Defenso fork: upstream devel 6afb39b2 + WebAuthn redirection (branch webauthn)
 GH_ACCOUNT=	Defenso-QTH
-GH_TAGNAME=	2bae664a
+GH_TAGNAME=	c441897c
 GH_TUPLE=	neutrinolabs:librfxcodec:0badc06:librfxcodec/librfxcodec \
 		neutrinolabs:libpainter:379b8fb:libpainter/libpainter
 USE_LDCONFIG=	${PREFIX}/lib/xrdp
