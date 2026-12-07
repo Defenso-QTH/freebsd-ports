@@ -1,6 +1,6 @@
 --- client/SDL/SDL3/sdl_overlay.hpp.orig
 +++ client/SDL/SDL3/sdl_overlay.hpp
-@@ -41,7 +41,10 @@
+@@ -41,7 +41,10 @@ class SdlContext;
   *
   * The client's runtime statistics are read once a second on the session thread, by a FreeRDP
   * timer that runs only while the overlay shows, and drawn on SDL's thread over the picture,
@@ -12,7 +12,7 @@
  class SdlOverlay
  {
    public:
-@@ -54,6 +57,14 @@
+@@ -54,6 +57,14 @@ class SdlOverlay
  
  	[[nodiscard]] bool visible() const;
  
@@ -27,7 +27,7 @@
  	/** SDL's thread: show or hide. Shown before the session connects, it starts with it. */
  	[[nodiscard]] bool show(bool on);
  
-@@ -94,6 +105,7 @@
+@@ -94,6 +105,7 @@ class SdlOverlay
  	std::vector<sdl::overlay::Row> _client;
  	std::vector<sdl::overlay::Row> _left;
  	std::vector<sdl::overlay::Row> _right;
@@ -35,7 +35,7 @@
  	uint64_t _generation = 0;
  };
  
-@@ -123,13 +135,16 @@
+@@ -123,13 +135,16 @@ class SdlOverlayPainter
  	[[nodiscard]] bool rebuild(const SdlOverlay& overlay, float scale);
  	[[nodiscard]] std::vector<Cell> cells(const std::vector<sdl::overlay::Row>& rows);
  	void drawPanel(const std::vector<Cell>& list, const sdl::overlay::Box& where);

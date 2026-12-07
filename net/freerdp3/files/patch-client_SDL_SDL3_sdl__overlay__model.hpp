@@ -1,6 +1,6 @@
 --- client/SDL/SDL3/sdl_overlay_model.hpp.orig
 +++ client/SDL/SDL3/sdl_overlay_model.hpp
-@@ -93,6 +93,12 @@
+@@ -93,6 +93,12 @@ namespace sdl::overlay
  	[[nodiscard]] Layout layout(float leftWidth, float leftHeight, float rightWidth,
  	                            float rightHeight, float width, float margin);
  
