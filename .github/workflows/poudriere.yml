@@ -276,10 +276,6 @@ jobs:
               # PACKAGES at the plain j151-local/ path we pre-seed into.
               echo ATOMIC_PACKAGE_REPOSITORY=no
             } > /usr/local/etc/poudriere.conf
-            # net/freerdp3: also build the WebAuthn redirection channel
-            # (rdpewa), which the port leaves off by default.
-            mkdir -p /usr/local/etc/poudriere.d
-            echo 'net_freerdp3_SET+=WEBAUTHN' > /usr/local/etc/poudriere.d/make.conf
             mkdir -p /poudriere/data/packages /poudriere/distfiles
 
             # populate poudriere dirs from cache (no-op on first run)
