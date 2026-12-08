@@ -1,6 +1,6 @@
-TIMESTAMP = 1796651615
-SHA256 (xrdp/Defenso-QTH-xrdp-v0.10.80.b20261207-c441897c_GH0.tar.gz) = 506ee0eed8a3e0fae0ef31f91f6e195d45937fdeaaaa6f602787574b8a4d176e
-SIZE (xrdp/Defenso-QTH-xrdp-v0.10.80.b20261207-c441897c_GH0.tar.gz) = 2348691
+TIMESTAMP = 1796741906
+SHA256 (xrdp/Defenso-QTH-xrdp-v0.10.80.b20261208-cb0d6502_GH0.tar.gz) = ef540799d0d366582185760be678a516d66bbd242c4d6be708ae7319c6e8522b
+SIZE (xrdp/Defenso-QTH-xrdp-v0.10.80.b20261208-cb0d6502_GH0.tar.gz) = 2349005
 SHA256 (xrdp/neutrinolabs-librfxcodec-0badc06_GH0.tar.gz) = 7cd00304e17617fce7f531d47c671ed1b90837aa50dedc9d34a641f55b5135d4
 SIZE (xrdp/neutrinolabs-librfxcodec-0badc06_GH0.tar.gz) = 66446
 SHA256 (xrdp/neutrinolabs-libpainter-379b8fb_GH0.tar.gz) = 7a9e22e78d08afdc24c6591cacd0e66f434e5016901800bcdd1a43f3355f1e1d
