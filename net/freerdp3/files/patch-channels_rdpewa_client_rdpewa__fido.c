@@ -50,14 +50,10 @@
  }
  
  static bool rdpewa_fido_uv_failed(int result)
-@@ -85,6 +102,18 @@ static bool rdpewa_fido_uv_failed(int result)
+@@ -85,6 +102,14 @@ static bool rdpewa_fido_uv_failed(int result)
  	return (result == FIDO_ERR_UV_BLOCKED) || (result == FIDO_ERR_UV_INVALID);
  }
  
-+/* libfido2 reports a CTAP status returned by the authenticator as a positive error code, its
-+ * own errors are negative. [MS-RDPEWA] 2.2.2: the HRESULT is the result of the RPC command,
-+ * the authenticator status goes in the first byte of the response, so that the server learns
-+ * why the authenticator refused, for example CTAP2_ERR_CREDENTIAL_EXCLUDED. */
 +WINPR_ATTR_MALLOC(Stream_Free, 1)
 +static wStream* rdpewa_fido_error_response(int r, const RDPEWA_DEVICE_INFO* devInfo)
 +{
@@ -69,7 +65,7 @@
  static DWORD WINAPI rdpewa_fido_makecred_thread(LPVOID arg)
  {
  	RDPEWA_FIDO_ASYNC* a = (RDPEWA_FIDO_ASYNC*)arg;
-@@ -648,7 +677,7 @@ static wStream* rdpewa_fido_make_credential(rdpContext* context, const BYTE* cta
+@@ -648,7 +673,7 @@ static wStream* rdpewa_fido_make_credential(rdpContext* context, const BYTE* cta
  	if (r != FIDO_OK)
  	{
  		WLog_ERR(TAG, "fido_dev_make_cred failed: %s", fido_strerr(r));
@@ -78,7 +74,7 @@
  		goto out;
  	}
  
-@@ -770,6 +799,7 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
+@@ -770,6 +795,7 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
  	fido_assert_t* assert = nullptr;
  	wStream* ret = nullptr;
  	bool uv = false;
@@ -86,7 +82,7 @@
  
  	WINPR_ASSERT(ctapData);
  
-@@ -867,9 +897,10 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
+@@ -867,9 +893,10 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
  							continue;
  
  						if (okl == 2 && memcmp(ok, "up", 2) == 0)
@@ -100,7 +96,7 @@
  						else if (okl == 2 && memcmp(ok, "uv", 2) == 0)
  						{
  							uv = cbor_get_bool(oPairs[j].value);
-@@ -944,7 +975,9 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
+@@ -944,7 +971,9 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
  	{
  		char* pin = nullptr;
  		const bool useUv = uv && fido_dev_has_uv(dev);
@@ -111,7 +107,7 @@
  		{
  			ret = rdpewa_cbor_encode_webauthn_response(E_FAIL, 0x01, nullptr, 0, &devInfo);
  			goto out;
-@@ -986,7 +1019,7 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
+@@ -986,7 +1015,7 @@ static wStream* rdpewa_fido_get_assertion(rdpContext* context, const BYTE* ctapD
  	if (r != FIDO_OK)
  	{
  		WLog_ERR(TAG, "fido_dev_get_assert failed: %s", fido_strerr(r));
