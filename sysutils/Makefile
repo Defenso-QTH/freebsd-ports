@@ -29,6 +29,7 @@
     SUBDIR += aird
     SUBDIR += alloy
     SUBDIR += am-utils
+    SUBDIR += amazon-cloudwatch-agent
     SUBDIR += amazon-ssm-agent
     SUBDIR += amazon-ssm-plugin
     SUBDIR += amdmsrtweaker
@@ -77,6 +78,7 @@
     SUBDIR += autorestic
     SUBDIR += awslim
     SUBDIR += azure-agent
+    SUBDIR += azure-pipelines-agent
     SUBDIR += b2sum
     SUBDIR += b3sum
     SUBDIR += b43-fwcutter
@@ -121,6 +123,7 @@
     SUBDIR += beats93
     SUBDIR += beats94
     SUBDIR += beats95
+    SUBDIR += beats96
     SUBDIR += bfs
     SUBDIR += bhyve-firmware
     SUBDIR += bhyve-rc
@@ -428,6 +431,7 @@
     SUBDIR += flog
     SUBDIR += flowgger
     SUBDIR += fluent-bit
+    SUBDIR += flyctl
     SUBDIR += fonteditfs
     SUBDIR += foremost
     SUBDIR += fortunelock
@@ -710,6 +714,7 @@
     SUBDIR += logstash93
     SUBDIR += logstash94
     SUBDIR += logstash95
+    SUBDIR += logstash96
     SUBDIR += logtool
     SUBDIR += logwatch
     SUBDIR += loki
@@ -1158,6 +1163,7 @@
     SUBDIR += py-puremagic
     SUBDIR += py-py-consul
     SUBDIR += py-py-cpuinfo2
+    SUBDIR += py-pySMART
     SUBDIR += py-pyinfra
     SUBDIR += py-python-bareos
     SUBDIR += py-python-consul
@@ -1185,6 +1191,7 @@
     SUBDIR += py-tmuxp
     SUBDIR += py-truenas-api-client
     SUBDIR += py-uptime
+    SUBDIR += py-zettarepl
     SUBDIR += py-zfsstat
     SUBDIR += qchroot
     SUBDIR += qdirstat
@@ -1655,6 +1662,7 @@
     SUBDIR += vbetool
     SUBDIR += vchanger
     SUBDIR += vcp
+    SUBDIR += vector
     SUBDIR += viddy
     SUBDIR += videogen
     SUBDIR += vii
@@ -1759,6 +1767,7 @@
     SUBDIR += zfs-set
     SUBDIR += zidrav
     SUBDIR += zli
+    SUBDIR += zmx
     SUBDIR += znapzend
     SUBDIR += zogftw
     SUBDIR += zot

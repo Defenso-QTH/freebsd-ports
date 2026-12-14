@@ -3228,7 +3228,6 @@ x11-fonts/noto-sans-symbols-basic|x11-fonts/noto-sans-symbols|2024-05-13|Remove 
 x11-fonts/noto-sans-symbols-extra|x11-fonts/noto-sans-symbols|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-sans-symbols instead
 x11-fonts/noto-serif-basic|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
 x11-fonts/noto-serif-extra|x11-fonts/noto-serif|2024-05-13|Remove obsoleted port. Use x11-fonts/noto-serif instead
-sysutils/vector||2024-05-15|Has expired: Unmaintained in tree and broken for months
 irc/sic||2024-05-15|Has expired: Last upstream release was in 2001 and no upstream WWW
 x11/wmctrl|x11/wmctrl-fork|2024-05-18|Forked due to the upstream being no longer available; the port had no maintainer
 devel/tarpaulin|devel/cargo-tarpaulin|2024-05-19|Rename port and package to reflect that this is a Cargo plugin
@@ -5914,3 +5913,17 @@ games/vavoom-extras||2026-11-30|Removed, part of expired games/vavoom
 games/vavoom||2026-11-30|Has expired: Last release 15 years ago, does not build with CMake 4
 science/minc-tools||2026-11-30|Has expired: Abandoned upstream, does not build with CMake 4
 sysutils/barrier||2026-11-30|Has expired: Deprecated upstream, does not build with CMake 4
+math/qhull7|math/qhull|2026-12-01|Has expired: Conflicts with qhull, and will not with cmake version 4
+www/py-recaptcha||2026-12-01|Has expired: Python 2 code for the reCAPTCHA v1 API, which was shut down
+java/openjdk26||2026-12-01|Has expired: No longer maintained by upstream, use latest or LTS versions instead
+databases/redis80|databases/redis82|2026-12-01|Has expired: Upstream reaches EOL use databases/redis82
+graphics/glslang@shared|graphics/glslang|2026-12-03|Unflavorize, the port now installs both static and shared libraries
+misc/opencyc||2026-12-04|Has expired: Upstream abandoned in 2017
+x11-toolkits/p5-Gtk2-Ex-Utils||2026-12-06|Has expired: Unmaintained upstream
+print/ql570|print/brother-ql570|2026-12-07|Rename to clarify the purpose of the port better
+x11-toolkits/gstreamer1-plugins-qt5||2026-12-07|Has expired: Qt5 is EOL and this port has no known consumers
+x11-fonts/p5-Font-TTFMetrics||2026-12-07|Has expired: Upstream unmaintained and no consumers in the tree
+multimedia/phonon-vlc@qt5||2026-12-09|Unflavorize, Qt5 flavor is not needed anymore
+multimedia/phonon-vlc@qt6|multimedia/phonon-vlc|2026-12-09|Unflavorize
+databases/pecl-memcache|databases/php-memcache|2026-12-09|PECL is deprecated. Migrate databases/pecl-memcache to databases/php-memcache
+graphics/openjpeg15|graphics/openjpeg|2026-12-09|Remove obsoleted port. Use graphics/openjpeg instead

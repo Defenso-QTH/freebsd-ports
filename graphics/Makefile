@@ -229,6 +229,10 @@
     SUBDIR += fractgen
     SUBDIR += fraqtive
     SUBDIR += freeglut
+    SUBDIR += freehep-graphics2d
+    SUBDIR += freehep-graphicsbase
+    SUBDIR += freehep-graphicsio
+    SUBDIR += freehep-graphicsio-emf
     SUBDIR += freeimage
     SUBDIR += freetype-gl
     SUBDIR += freeze
@@ -682,7 +686,6 @@
     SUBDIR += openicc-config
     SUBDIR += openimageio
     SUBDIR += openjpeg
-    SUBDIR += openjpeg15
     SUBDIR += openjph
     SUBDIR += openjump
     SUBDIR += openmvs
@@ -1018,6 +1021,7 @@
     SUBDIR += py-pillow-heif
     SUBDIR += py-pillow-jxl-plugin
     SUBDIR += py-pivy
+    SUBDIR += py-pixelmatch
     SUBDIR += py-plotly
     SUBDIR += py-png
     SUBDIR += py-pointpats

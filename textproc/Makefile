@@ -187,6 +187,7 @@
     SUBDIR += elasticsearch8
     SUBDIR += elasticsearch94
     SUBDIR += elasticsearch95
+    SUBDIR += elasticsearch96
     SUBDIR += en-aspell
     SUBDIR += en-hunspell
     SUBDIR += en-mythes
@@ -371,6 +372,7 @@
     SUBDIR += kibana93
     SUBDIR += kibana94
     SUBDIR += kibana95
+    SUBDIR += kibana96
     SUBDIR += kmfl-european-latin
     SUBDIR += kmfl-khmer
     SUBDIR += kmfl-sil-ezra
@@ -1930,6 +1932,7 @@
     SUBDIR += rubygem-asciidoctor-pdf
     SUBDIR += rubygem-asciidoctor-plantuml
     SUBDIR += rubygem-asciidoctor-plantuml00
+    SUBDIR += rubygem-asciidoctor-revealjs
     SUBDIR += rubygem-autoprefixer-rails
     SUBDIR += rubygem-babel-source
     SUBDIR += rubygem-babel-transpiler
@@ -1959,6 +1962,7 @@
     SUBDIR += rubygem-cucumber-html-formatter
     SUBDIR += rubygem-cucumber-html-formatter22
     SUBDIR += rubygem-cucumber-html-formatter23
+    SUBDIR += rubygem-cucumber-html-formatter24
     SUBDIR += rubygem-dartsass
     SUBDIR += rubygem-diff-lcs
     SUBDIR += rubygem-diff_match_patch

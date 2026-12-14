@@ -1,5 +1,6 @@
 PORTNAME=	shairport-sync
 DISTVERSION=	5.6.3
+PORTREVISION=	2
 CATEGORIES=	audio
 
 MAINTAINER=	ehaupt@FreeBSD.org

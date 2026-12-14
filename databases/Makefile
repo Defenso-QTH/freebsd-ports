@@ -555,7 +555,6 @@
     SUBDIR += pear-XML_Query2XML
     SUBDIR += pecl-couchbase
     SUBDIR += pecl-leveldb
-    SUBDIR += pecl-memcache
     SUBDIR += pecl-memcached
     SUBDIR += pecl-mongodb
     SUBDIR += pecl-rrd
@@ -619,6 +618,7 @@
     SUBDIR += pgtui
     SUBDIR += pguri
     SUBDIR += pgvector
+    SUBDIR += php-memcache
     SUBDIR += php-memvector
     SUBDIR += php-redis
     SUBDIR += php-tarantool
@@ -914,6 +914,7 @@
     SUBDIR += py-sqlalchemy-utils
     SUBDIR += py-sqlalchemy14
     SUBDIR += py-sqlalchemy20
+    SUBDIR += py-sqlalchemy21
     SUBDIR += py-sqlcipher3
     SUBDIR += py-sqlframe
     SUBDIR += py-sqlglot
@@ -964,7 +965,6 @@
     SUBDIR += redis62
     SUBDIR += redis72
     SUBDIR += redis74
-    SUBDIR += redis80
     SUBDIR += redis810
     SUBDIR += redis82
     SUBDIR += redis84

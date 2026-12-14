@@ -1,8 +1,9 @@
 PORTNAME=	cde
 PORTVERSION=	${COMMIT_DATE}
+PORTREVISION=	1
 CATEGORIES=	x11
-PORTREVISION=	2
-CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
+CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include \
+		 -I${LOCALBASE}/include/freetype2
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
 CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 .if !defined(MASTERDIR)
@@ -16,8 +17,8 @@ WWW=		https://sourceforge.net/p/cdesktopenv/wiki/Home/
 USE_GITHUB=	yes
 GH_ACCOUNT=	cschuber
 GH_PROJECT=	cdesktopenv-code
-GH_TAGNAME=	ea25e781a
-COMMIT_DATE=	2026.10.24
+GH_TAGNAME=	05cd27e1c
+COMMIT_DATE=	2026.12.02
 
 LICENSE=	LGPL21
 
@@ -41,7 +42,8 @@ RUN_DEPENDS=	ksh93:shells/ksh			\
 		xrdb:x11/xrdb \
 		xset:x11/xset \
 		sessreg:x11/sessreg
-LIB_DEPENDS=	liblmdb0.so:databases/lmdb0
+LIB_DEPENDS=	liblmdb0.so:databases/lmdb0 \
+		libXft.so:x11-fonts/libXft
 
 USES=		autoreconf:build cpe iconv gmake jpeg libtool motif perl5 \
 		pkgconfig shebangfix tcl:86 xorg

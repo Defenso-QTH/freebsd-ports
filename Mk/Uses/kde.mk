@@ -121,7 +121,7 @@ KDE_APPLICATIONS_VERSION?=	${KDE_APPLICATIONS6_VERSION}
 KDE_PIM_SHLIB_VER?=		${KDE_PIM6_SHLIB_VER}
 
 # Current KDE Plasma desktop.
-KDE_PLASMA6_VERSION?=		6.8.3
+KDE_PLASMA6_VERSION?=		6.8.4
 KDE_PLASMA6_BRANCH?=		stable
 
 # KDE Plasma 6 LTS
@@ -403,7 +403,7 @@ _USE_KDEPIM_ALL=	akonadi akonadicalendar akonadiconsole \
 			pimcommon pimtextedit tnef
 
 # List of frequently used KDE releated software for any KDE/Qt version.
-_USE_KDE_EXTRA5_ALL=	phonon phonon-vlc \
+_USE_KDE_EXTRA5_ALL=	phonon \
 			oxygen-sounds plasma-wayland-protocols
 _USE_KDE_EXTRA6_ALL=	kirigami-addons phonon phonon-mpv phonon-vlc \
 			plasma-wayland-protocols ktextaddons

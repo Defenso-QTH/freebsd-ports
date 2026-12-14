@@ -199,6 +199,7 @@
     SUBDIR += gobuster
     SUBDIR += gollama
     SUBDIR += gone
+    SUBDIR += goose-cli
     SUBDIR += goplaces
     SUBDIR += gplink
     SUBDIR += gpsim
@@ -335,9 +336,9 @@
     SUBDIR += onnx
     SUBDIR += onnxruntime
     SUBDIR += ooo
+    SUBDIR += open-interpreter
     SUBDIR += openclaw
     SUBDIR += opencode
-    SUBDIR += opencyc
     SUBDIR += openhab
     SUBDIR += openhab-addons
     SUBDIR += openhantek
@@ -437,6 +438,7 @@
     SUBDIR += php84-calendar
     SUBDIR += php85-calendar
     SUBDIR += php86-calendar
+    SUBDIR += pi-coding-agent
     SUBDIR += picoclaw
     SUBDIR += pinfo
     SUBDIR += pipe
@@ -607,8 +609,11 @@
     SUBDIR += py-mmcv
     SUBDIR += py-mmdet
     SUBDIR += py-mmengine
+    SUBDIR += py-mmpretrain
     SUBDIR += py-mmsegmentation
     SUBDIR += py-model-hosting-container-standards
+    SUBDIR += py-model-index
+    SUBDIR += py-modelindex
     SUBDIR += py-modelscope
     SUBDIR += py-modelscope-hub
     SUBDIR += py-molequeue
