@@ -1,0 +1,8 @@
+Collects what is needed to debug nested SVM (a hypervisor running inside a
+bhyve guest on an AMD host) in a running bhyve virtual machine: the vmm
+statistics of every vCPU sampled twice, the registers of each vCPU, the
+kernel messages of nested SVM, and a short DTrace profile of the exits of the
+nested guest.
+
+Run it as root, with the name of the virtual machine if more than one is
+running.  It writes a full report to /tmp and prints a short summary.
