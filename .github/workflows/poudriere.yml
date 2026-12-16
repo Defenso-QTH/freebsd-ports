@@ -84,8 +84,9 @@ jobs:
           # little and cost the build.
           path: |
             poudriere-cache/distfiles
-          key: poudriere-${{ runner.os }}-15.1-${{ github.sha }}
+          key: poudriere-${{ runner.os }}-15.2-${{ github.sha }}
           restore-keys: |
+            poudriere-${{ runner.os }}-15.2-
             poudriere-${{ runner.os }}-15.1-
 
       # ---------------------------------------------------------------
@@ -205,7 +206,7 @@ jobs:
       - name: poudriere bulk build (FreeBSD VM)
         uses: vmactions/freebsd-vm@v1
         with:
-          release: "15.1"
+          release: "15.2"
           usesh: true
           # 10 GB (runner has 16 GB): near-eliminates swapping.  Two prior
           # runs died with "pkg-static: ... Bad file descriptor" while
@@ -273,7 +274,7 @@ jobs:
               # .building/ inside the packages dir.  All our pre-seeding,
               # .jailversion deletion, and Latest/pkg.pkg symlink must match
               # what poudrière uses for ${PACKAGES}.  Setting =no keeps
-              # PACKAGES at the plain j151-local/ path we pre-seed into.
+              # PACKAGES at the plain j152-local/ path we pre-seed into.
               echo ATOMIC_PACKAGE_REPOSITORY=no
             } > /usr/local/etc/poudriere.conf
             mkdir -p /poudriere/data/packages /poudriere/distfiles
@@ -291,15 +292,17 @@ jobs:
             # pkg.freebsd.org then match exactly and are not discarded.
             rm -rf /poudriere-ports/.git
 
-            # build jail (downloads 15.1-RELEASE base) + register the ports tree
-            poudriere jail -c -j j151 -v 15.1-RELEASE -a amd64
+            # build jail (downloads 15.2-RELEASE base) + register the ports tree.
+            # 15.2 to match the kernel of the base-ci branch: kernel modules
+            # built against 15.1 sources do not match its LinuxKPI.
+            poudriere jail -c -j j152 -v 15.2-RELEASE -a amd64
             poudriere ports -c -p local -m null -M /poudriere-ports
             mark jail
 
             # Pre-seed heavy binary packages from pkg.freebsd.org.  Because .git
             # was stripped above, poudrière compares plain version strings and
             # accepts these without rebuilding (~3 hours of rust/llvm19/cmake saved).
-            PKGDIR=/poudriere/data/packages/j151-local/All
+            PKGDIR=/poudriere/data/packages/j152-local/All
             mkdir -p ${PKGDIR}
 
             pkg update || true
@@ -372,18 +375,18 @@ jobs:
             # ensure_pkg_installed (common.sh:10381) checks for Latest/pkg.pkg
             # (PKG_BIN=/.p/pkg-static, extracted from Latest/pkg.pkg via tar).
             # Copying /usr/local/sbin/pkg is wrong — this symlink is the fix.
-            mkdir -p /poudriere/data/packages/j151-local/Latest
+            mkdir -p /poudriere/data/packages/j152-local/Latest
             PKG_PKG=$(ls ${PKGDIR}/pkg-*.pkg 2>/dev/null | head -1)
             if [ -n "${PKG_PKG}" ]; then
                 ln -sf "../All/$(basename ${PKG_PKG})" \
-                    /poudriere/data/packages/j151-local/Latest/pkg.pkg
+                    /poudriere/data/packages/j152-local/Latest/pkg.pkg
             fi
 
             # common.sh:10301 wipes All/ when .jailversion (written by the
             # previous run) doesn't match the freshly-created jail's version.
             # Deleting it skips the check; poudrière writes a fresh one after
             # the build completes.
-            rm -f /poudriere/data/packages/j151-local/.jailversion
+            rm -f /poudriere/data/packages/j152-local/.jailversion
 
             echo "=== pre-seed check ==="
             for p in pkg llvm19 rust mesa-dri mesa-libs python311 python312 cmake-core perl5 libpciaccess libevdev libinput libudev-devd wayland pixman; do
@@ -405,9 +408,9 @@ jobs:
             # USES=kmod appends .${OSVERSION} to the package version
             # (Mk/Uses/kmod.mk sets _OS_SUFX, bsd.port.mk uses it in
             # PKGVERSION), which is why the drm package is
-            # drm-612-kmod-6.12.85.1501000_4 and not ...-6.12.85_4.  These are
-            # therefore built for the jail's kernel version, 15.1-RELEASE =
-            # 1501000, and a host running a different kernel wants a jail to
+            # drm-612-kmod-6.12.85.1502000_5 and not ...-6.12.85_5.  These are
+            # therefore built for the jail's kernel version, 15.2-RELEASE =
+            # 1502000, and a host running a different kernel wants a jail to
             # match.
 
             # Why this guard exists and how to re-pin: see the notes above
@@ -492,18 +495,18 @@ jobs:
             # that depends on them (sdl2, libheif, vips, ImageMagick7) and
             # compile them from source: 47 ports, over an hour.
             rm -f ${PKGDIR}/libdrm-*.pkg
-            poudriere bulk -j j151 -p local ports-mgmt/pkg graphics/libdrm || true
+            poudriere bulk -j j152 -p local ports-mgmt/pkg graphics/libdrm || true
             mark pkg
             find /var/cache/pkg -name '*.pkg' ! -name 'libdrm-[0-9]*' \
                 -exec cp -f {} ${PKGDIR}/ \; 2>/dev/null || true
 
             set +e
-            poudriere bulk -j j151 -p local -J 2 -f /tmp/pkglist
+            poudriere bulk -j j152 -p local -J 2 -f /tmp/pkglist
             BULK_EXIT=$?
             mark bulk
             # What the bulk compiled and for how long, slowest first: a
             # port here that pkg.freebsd.org serves is a pre-seed candidate.
-            B=/poudriere/data/logs/bulk/j151-local/latest/.poudriere.ports.built
+            B=/poudriere/data/logs/bulk/j152-local/latest/.poudriere.ports.built
             T=$( { cat /tmp/phases; [ -f $B ] && sort -k3nr $B | awk '{printf "%dm%02ds %s\n", $3/60, $3%60, $1}'; } | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')
             echo "::notice title=Build times::${T}"
             set -e
@@ -511,7 +514,7 @@ jobs:
             # collect per-port error logs; also cat them so the error is
             # visible directly in the CI job output even if artifact upload fails
             mkdir -p build-logs
-            ERRDIR=/poudriere/data/logs/bulk/j151-local/latest/logs/errors
+            ERRDIR=/poudriere/data/logs/bulk/j152-local/latest/logs/errors
             if [ -d "${ERRDIR}" ]; then
                 for f in "${ERRDIR}"/*.log; do
                     [ -f "$f" ] || continue
@@ -534,7 +537,7 @@ jobs:
             # on pkg.freebsd.org; publishing them here would bloat the Pages
             # site to ~1 GB for no benefit.  Clients need both this repo and
             # pkg.freebsd.org configured.
-            PKGDIR=/poudriere/data/packages/j151-local/All
+            PKGDIR=/poudriere/data/packages/j152-local/All
             rm -rf repo && mkdir -p repo/All
             for p in drm-612-kmod libudev-devd libdrm libdrm-devel libinput seatd wlroots020 virglrenderer vulkan-loader vulkan-headers libepoll-shim vm-bhyve bhyve-viewer bhyve-nested-debug xorg-server freerdp3 xrdp-devel xorgxrdp-devel fbdamage-repro gpu-firmware-amd-kmod seerr outline; do
                 cp ${PKGDIR}/${p}-*.pkg repo/All/ 2>/dev/null || true
