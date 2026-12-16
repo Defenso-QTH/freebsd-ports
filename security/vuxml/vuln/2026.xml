@@ -1,3 +1,484 @@
+  <vuln vid="0209e966-f57d-11f1-ba22-a0369f7f7be0">
+    <topic>nginx -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+       <name>nginx</name>
+       <name>nginx-full</name>
+       <name>nginx-lite</name>
+       <name>nginx-naxsi</name>
+       <range><lt>1.30.9,3</lt></range>
+      </package>
+      <package>
+       <name>nginx-devel</name>
+       <range><lt>1.31.11</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>The nginx developers report:</p>
+       <blockquote cite="https://nginx.org/en/security_advisories.html">
+       <p>
+       use-after-free might occur in a worker process if a subrequest was
+       created while discarding the request body (CVE-2026-137663).
+       </p>
+       <p>
+       A segmentation fault might occur in a worker process when using
+       TLSv1.3 if a connection switched to the keepalive state with a
+       pending write operation (CVE-2026-141128).
+       </p>
+       <p>
+       A buffer overflow might occur in a worker process when using the
+       "underscores_in_headers" directive while proxying a specially
+       crafted request to FastCGI, SCGI, or uwsgi backends
+       (CVE-2026-141132).
+       </p>
+       <p>
+       Uninitialized memory of a worker process might be disclosed to a
+       client via the $document_root variable if the "root" or "alias"
+       directives used variables that might contain null characters
+       (CVE-2026-141133).
+       </p>
+       <p>
+       use-after-free might occur in a worker process when using HTTP/3
+       with OCSP stapling or the "ssl_ocsp" directive (CVE-2026-141135).
+       </p>
+       <p>
+       A buffer overflow might occur in a worker process while processing a
+       specially crafted mp4 file with the ngx_http_mp4_module
+       (CVE-2026-141138).
+       </p>
+      </blockquote>
+     </body>
+    </description>
+    <references>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <cvename>CVE-2026-137663</cvename>
+      <cvename>CVE-2026-141128</cvename>
+      <cvename>CVE-2026-141132</cvename>
+      <cvename>CVE-2026-141133</cvename>
+      <cvename>CVE-2026-141135</cvename>
+      <cvename>CVE-2026-141138</cvename>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="1955b29f-f58a-11f1-bca9-74d4ddd549e7">
+    <topic>orjson -- CWE-1025: Comparison Using Wrong Factors</topic>
+    <affects>
+    <package>
+	<name>py312-orjson</name>
+	<name>py313-orjson</name>
+	<name>py313t-orjson</name>
+	<name>py314-orjson</name>
+	<name>py314t-orjson</name>
+	<name>py315-orjson</name>
+	<range><ge>2.0.10</ge><le>3.13.0</le></range>
+    </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/ reports:</p>
+	<blockquote cite="http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">
+	  <p>Affects orjson 2.0.10 through 3.13.0.  orjson.loads() caches JSON
+object keys by their 64-bit hashes.  Releases beginning with 3.10.6
+use XXH3, while earlier releases use WyHash or AHash; none of these
+hash functions are cryptographically secure.  In all affected
+versions, the decoder reuses a cached key on a hash match without
+comparing the key strings.  An attacker can supply a colliding key
+and thus poison the cache, causing the decoder to assign a value
+to the wrong field within the same document or in a later request
+handled by the same process.  This can overwrite or hide a field
+used for authorization, potentially bypassing access controls even
+when the application first verifies a signature over the byte-level
+contents as in a JWT.
+
+Unfixed in upstream orjson as of 3.13.0.  We are not aware of
+evidence of exploitation in the wild.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111182</cvename>
+      <url>https://cveawg.mitre.org/api/cve/CVE-2026-111182</url>
+    </references>
+    <dates>
+      <discovery>2026-12-10</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="c8bedf95-f553-11f1-8c09-5404a68ad561">
+    <topic>traefik -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+      <name>traefik</name>
+      <range><lt>3.7.21</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>The traefik project releases a new version addressing multiple vulnerabilities:</p>
+      <blockquote cite="https://github.com/traefik/traefik/releases/tag/v3.7.21">
+      <ul>
+      <li>GHSA-h422-c34x-hh7w (Erroneously shared entrypoint TLS options)</li>
+      <li>GHSA-m3gr-xf9r-m4pm (File provider silently disables client-certificate authentication)</li>
+      <li>GHSA-mr26-95m4-7g93 (Symbolic links and give the guest access to the host filesystem)</li>
+      <li>GHSA-wggr-xpvg-397w (Kubernetes deny-all namespace config still allows cross-provider reference</li>
+      </ul>
+      </blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/traefik/traefik/releases/tag/v3.7.21</url>
+    </references>
+   <dates>
+      <discovery>2026-12-07</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="be664767-f53f-11f1-b557-2cf05da270f3">
+    <topic>Gitlab -- Vulnerabilities</topic>
+    <affects>
+<package>
+	<name>gitlab-ce</name>
+	<name>gitlab-ee</name>
+	<range><ge>19.6.0</ge><lt>19.6.3</lt></range>
+	<range><ge>19.5.0</ge><lt>19.5.10</lt></range>
+	<range><ge>2.1.0</ge><lt>19.4.12</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Gitlab reports:</p>
+	<blockquote cite="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/?nav=19.6.3">
+	  <p>Incorrect Authorization issue in merge request pipelines impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in composite identity impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in outbound HTTP requests impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in snippets impacts GitLab CE/EE</p>
+	  <p>Reliance on Untrusted Inputs in a Security Decision issue in scan execution policies impacts GitLab EE</p>
+	  <p>Missing Authorization issue in CRM contacts impacts GitLab CE/EE</p>
+	  <p>Cross-site Scripting issue in file uploads impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in pipeline execution policies impacts GitLab EE</p>
+	  <p>Cross-site Scripting issue in Kroki integration impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in request handling impacts GitLab CE/EE</p>
+	  <p>Denial of Service issue in email notifications impacts GitLab CE/EE</p>
+	  <p>Missing Authentication for Critical Function issue in GitLab Pages impacts GitLab CE/EE</p>
+	  <p>Improper Authentication issue in GitLab for Slack impacts GitLab CE/EE</p>
+	  <p>External Control of Assumed-Immutable Web Parameter issue in GitLab Duo Agent Platform impacts GitLab EE</p>
+	  <p>Missing Authorization issue in GitLab Duo settings impacts GitLab EE</p>
+	  <p>Improper Protection of Alternate Path issue in File Locking impacts GitLab EE</p>
+	  <p>Incorrect Authorization issue in GitLab Duo access rules impacts GitLab EE</p>
+	  <p>Incorrect Authorization issue in issues impacts GitLab CE/EE</p>
+	  <p>Missing Authorization issue in deployment approvals impacts GitLab EE</p>
+	  <p>Improper Authorization issue in epics impacts GitLab EE</p>
+	  <p>Incorrect Authorization issue in Compliance Frameworks impacts GitLab EE</p>
+	  <p>Missing Authorization issue in GitLab Duo Agent Platform impacts GitLab EE</p>
+	  <p>Improper Validation of Specified Type of Input issue in merge request discussions impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in customer relations group migration impacts GitLab CE/EE</p>
+	  <p>Incorrect Authorization issue in pull mirroring impacts GitLab EE</p>
+	  <p>Missing Authorization issue in Group Milestones impacts GitLab CE/EE</p>
+	  <p>Missing Authorization issue in protected branches impacts GitLab EE</p>
+	  <p>Missing Authorization issue in merge request to-do items impacts GitLab CE/EE</p>
+	  <p>Missing Authorization issue in to-do items impacts GitLab CE/EE</p>
+	  <p>Improper Privilege Management issue in GitLab Duo automations impacts GitLab EE</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-109113</cvename>
+      <cvename>CVE-2026-137111</cvename>
+      <cvename>CVE-2026-137112</cvename>
+      <cvename>CVE-2026-1006</cvename>
+      <cvename>CVE-2026-13349</cvename>
+      <cvename>CVE-2026-100167</cvename>
+      <cvename>CVE-2026-144707</cvename>
+      <cvename>CVE-2026-92884</cvename>
+      <cvename>CVE-2026-137740</cvename>
+      <cvename>CVE-2026-141365</cvename>
+      <cvename>CVE-2026-145260</cvename>
+      <cvename>CVE-2026-141181</cvename>
+      <cvename>CVE-2026-110942</cvename>
+      <cvename>CVE-2026-135063</cvename>
+      <cvename>CVE-2026-107339</cvename>
+      <cvename>CVE-2026-146781</cvename>
+      <cvename>CVE-2026-108294</cvename>
+      <cvename>CVE-2026-102431</cvename>
+      <cvename>CVE-2026-140331</cvename>
+      <cvename>CVE-2026-18735</cvename>
+      <cvename>CVE-2026-102494</cvename>
+      <cvename>CVE-2026-137125</cvename>
+      <cvename>CVE-2026-137811</cvename>
+      <cvename>CVE-2026-108091</cvename>
+      <cvename>CVE-2026-19227</cvename>
+      <cvename>CVE-2026-104903</cvename>
+      <cvename>CVE-2026-103689</cvename>
+      <cvename>CVE-2026-144987</cvename>
+      <cvename>CVE-2026-144986</cvename>
+      <cvename>CVE-2026-139868</cvename>
+      <url>https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/?nav=19.6.3</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="aa923e16-b6a9-431e-af5c-aaa15a927c4b">
+    <topic>gstreamer1 -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>gstreamer1</name>
+	<name>gstreamer1-plugins</name>
+	<name>gstreamer1-plugins-bad</name>
+	<name>gstreamer1-plugins-good</name>
+	<name>gstreamer1-rtsp-server</name>
+	<range><lt>1.28.10</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The GStreamer project reports:</p>
+	<blockquote cite="https://gstreamer.freedesktop.org/security/">
+	  <p>Multiple security issues were identified and fixed in the GStreamer framework.</p>
+	  <ul>
+	    <li>GStreamer-SA-2026-0102: Use-after-free in the MPEG-TS parser when forwarding sections to program-filtered pads</li>
+	    <li>GStreamer-SA-2026-0103: Type confusion in the MOV/MP4 demuxer with crafted encryption metadata</li>
+	    <li>GStreamer-SA-2026-0104: Heap out-of-bounds write and out-of-bounds read in the libde265-based H.265 decoder</li>
+	    <li>GStreamer-SA-2026-0105: Denial of service and out-of-bounds reads in the robust MPEG audio RTP depayloading</li>
+	    <li>GStreamer-SA-2026-0106: Out-of-bounds read and write in the RTP JPEG 2000 depayloader with crafted RTP packets</li>
+	    <li>GStreamer-SA-2026-0107: Local file disclosure via manifest references in legacy adaptive streaming (HLS/DASH/MSS) demuxers</li>
+	    <li>GStreamer-SA-2026-0108: Denial of service through crafted MIKEY security policy data in SDP key management attributes</li>
+	    <li>GStreamer-SA-2026-0109: Use-after-free in the RTSP server request handling when a session is torn down concurrently</li>
+	    <li>GStreamer-SA-2026-0110: Out-of-bounds read in H.264 NAL unit parser on undersized prefix and slice extension NAL units</li>
+	    <li>GStreamer-SA-2026-0111: NULL pointer dereference when parsing RTSP authentication challenges without parameters</li>
+	    <li>GStreamer-SA-2026-0112: Uncontrolled recursion in caps and metadata parsing leading to stack exhaustion</li>
+	    <li>GStreamer-SA-2026-0113: Out-of-bounds read in MXF demuxer descriptive metadata parsing</li>
+	    <li>GStreamer-SA-2026-0114: Integer overflow leading to an out-of-bounds write in the IIR equalizer plugins with very large channel counts</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-125674</cvename>
+      <cvename>CVE-2026-135214</cvename>
+      <cvename>CVE-2026-135215</cvename>
+      <cvename>CVE-2026-135216</cvename>
+      <cvename>CVE-2026-135217</cvename>
+      <cvename>CVE-2026-145195</cvename>
+      <cvename>CVE-2026-145196</cvename>
+      <cvename>CVE-2026-145197</cvename>
+      <cvename>CVE-2026-145198</cvename>
+      <cvename>CVE-2026-145199</cvename>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0102.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0103.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0104.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0105.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0106.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0107.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0108.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0109.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0110.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0111.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0112.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0113.html</url>
+      <url>https://gstreamer.freedesktop.org/security/sa-2026-0114.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-10</discovery>
+      <entry>2026-12-11</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="c9c0ae1a-f4d1-11f1-9b15-8447094a420f">
+    <topic>liboqs -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>liboqs</name>
+	<range><lt>0.17.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenQuantumProject reports:</p>
+	<blockquote cite="https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0">
+	  <ul>
+	    <li>thread-unsafe static rct_vf_ppair buffer in SNOVA AVX2 verify</li>
+	    <li>out-of-bounds read in SLH-DSA verification on a short signature</li>
+	    <li>missing signature length check in CROSS crypto_sign_verify</li>
+	    <li>out-of-bounds access in xmss_core_sign on secret key OID mismatch</li>
+	    <li>Locked the secret key in XMSS/XMSS^MT sigs_remaining</li>
+	    <li>Made LMS stateful signing fail closed and validated LMS parameter sets</li>
+	    <li>out-of-bounds read in hss_validate_signature_init</li>
+	    <li>out-of-bounds write in SHA-256 inc_blocks on a zero-block call</li>
+	    <li>undersized allocation in oqs_aes128_load_schedule_no_bitslice</li>
+	    <li>integer overflow in OQS_MEM_aligned_alloc size calculation</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="661f38bc-f4b2-11f1-b4fe-274a4648f70a">
+    <topic>PHP composer -- Code execution via script commands in untrusted project</topic>
+    <affects>
+	<package>
+	  <name>php82-composer</name>
+	  <name>php83-composer</name>
+	  <name>php84-composer</name>
+	  <name>php85-composer</name>
+	  <name>php86-composer</name>
+	  <range><ge>2.9.6</ge><lt>2.11.4</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Composer Project reports:</p>
+	<blockquote cite="https://github.com/composer/composer/security/advisories/GHSA-9hpw-685q-356f">
+	  <p>Composer could run PHP code from a project even when it was run with --no-plugins and --no-scripts,
+	     the options meant to keep Composer from executing third-party code. This is local code execution in
+	     the context of the user running Composer. It requires that user to run Composer in a project directory
+	     whose files someone else controls. It is not remotely exploitable, and it can not be triggered by a
+	     dependency being installed: only the root composer.json of the project is involved.<br/>
+	     When a project's composer.json defines custom scripts, Composer registers them as commands. To do so
+	     it loaded the project's own classes to check whether a script points to a command class, and it did
+	     this without taking --no-scripts into account.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/composer/composer/releases/tag/2.11.4</url>
+      <url>https://github.com/composer/composer/security/advisories/GHSA-9hpw-685q-356f</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3b103546-f4ac-11f1-b486-3c7c3fba4204">
+    <topic>Transmission BitTorrent client -- multiple vulnerabilities</topic>
+    <affects>
+	<package>
+	  <name>transmission</name>
+	  <range><lt>4.1.5</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Charles Kerr reports:</p>
+	<blockquote cite="https://github.com/transmission/transmission/releases/tag/4.1.5">
+	  <p>This is Transmission 4.1.5, a security and bugfix release. It fixes several
+	     security vulnerabilities, the most serious of which affects 32-bit builds.
+	     We are not aware of any of them being exploited, but we recommend that all
+	     users upgrade promptly, especially on 32-bit systems such as 32-bit Raspberry Pi
+	     OS and some NAS devices and routers. This release also fixes UI freezes in the
+	     macOS app and other bugs.</p>
+	  <ul>
+	    <li>GHSA-g78f-m68j-jpcj: Heap buffer overflow in magnet metadata exchange on 32-bit builds.</li>
+	    <li>GHSA-qf4r-2hpj-q78p: Remote crash via malformed data from a peer or web seed.</li>
+	    <li>GHSA-mg49-3ff7-v2jx: Denial of service in magnet metadata exchange.</li>
+	    <li>GHSA-mqww-q6jr-6r8w: Remote crash via DHT on 32-bit builds.</li>
+	    <li>GHSA-64w6-85q6-37g8: Remote memory exhaustion during magnet metadata download.</li>
+	    <li>GHSA-87jf-vg7p-vwjc: Crash from a malformed RPC request in builds with assertions enabled.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/transmission/transmission/releases/tag/4.1.5</url>
+      <url>https://github.com/transmission/transmission/security/advisories</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-g78f-m68j-jpcj</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-qf4r-2hpj-q78p</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-mg49-3ff7-v2jx</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-mqww-q6jr-6r8w</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-64w6-85q6-37g8</url>
+      <url>https://github.com/transmission/transmission/security/advisories/GHSA-87jf-vg7p-vwjc</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d7df3f2e-f456-11f1-8d35-618324248633">
+    <topic>www/apache24 -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache httpd project reports:</p>
+	<blockquote cite="https://httpd.apache.org/security/vulnerabilities_24.html#2.4.72">
+	<p>Fixed in Apache HTTP Server 2.4.72:</p>
+	<ul>
+	  <li>CVE-2026-137827 (critical): mod_http2 RCE via host name
+	    lookups</li>
+	  <li>CVE-2026-121991 (important): mod_ssl: use after free affecting
+	    ssl_callback_SSLVerify with per-directory SSLVerifyClient</li>
+	  <li>CVE-2026-130807 (important): mod_ssl UAF in connection shutdown
+	    with HTTP/2</li>
+	  <li>CVE-2026-138782 (important): mod_http2 method pseudo-header NULL
+	    pointer dereference</li>
+	  <li>CVE-2026-141404 (important): mod_http2 assertion in stream
+	    setup</li>
+	  <li>CVE-2026-106165 (moderate): mod_ssl HTTP/2 per-location
+	    authentication bypass</li>
+	  <li>CVE-2026-128881 (moderate): mod_authn_socache race
+	    conditions</li>
+	  <li>CVE-2026-136280 (moderate): event MPM defer_linger_chain
+	    UAF</li>
+	  <li>CVE-2026-137884 (moderate): mod_http2 mmap() use-after-free</li>
+	  <li>CVE-2026-58577 (low): mod_http2 Use-After-Free in nghttp2
+	    user_data</li>
+	  <li>CVE-2026-130902 (low): htcacheclean escalation of
+	    privileges</li>
+	  <li>CVE-2026-135118 (low): mod_authnz_ldap incorrect authorization
+	    with "AuthLDAPCompareDNOnServer ON" and "Require ldap-dn"</li>
+	  <li>CVE-2026-138785 (low): mod_http2 race condition in
+	    allocator</li>
+	  <li>CVE-2026-140065 (low): mod_ssl per-directory SSLVerifyDepth
+	    bypass</li>
+	</ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-58577</cvename>
+      <cvename>CVE-2026-106165</cvename>
+      <cvename>CVE-2026-121991</cvename>
+      <cvename>CVE-2026-128881</cvename>
+      <cvename>CVE-2026-130807</cvename>
+      <cvename>CVE-2026-130902</cvename>
+      <cvename>CVE-2026-135118</cvename>
+      <cvename>CVE-2026-136280</cvename>
+      <cvename>CVE-2026-137827</cvename>
+      <cvename>CVE-2026-137884</cvename>
+      <cvename>CVE-2026-138782</cvename>
+      <cvename>CVE-2026-138785</cvename>
+      <cvename>CVE-2026-140065</cvename>
+      <cvename>CVE-2026-141404</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html#2.4.72</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="9793212f-f41d-11f1-98c4-04421a04139e">
     <topic>rsyslog -- multiple vulnerabilities</topic>
     <affects>
@@ -7640,7 +8121,7 @@
       </package>
       <package>
 	<name>krb5-devel</name>
-	<range><lt>2026-11-05</lt></range>
+	<range><lt>1.23.2026.11.05</lt></range>
       </package>
       <package>
 	<name>FreeBSD</name>
