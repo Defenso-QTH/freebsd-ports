@@ -1,5 +1,5 @@
 PORTNAME=	google-apis-core
-PORTVERSION=	1.4.2
+PORTVERSION=	1.4.6
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 

@@ -1,3 +1,867 @@
+  <vuln vid="94a94cc4-fad1-11f1-abde-8447094a420f">
+    <topic>mod_php82 -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>mod_php82</name>
+	<name>php82</name>
+	<range><ge>8.2</ge><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>mod_php83</name>
+	<name>php83</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>mod_php84</name>
+	<name>php84</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>mod_php85</name>
+	<name>php85</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>mod_php86</name>
+	<name>php86</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+      <p>The PHP project reports:</p>
+      <blockquote cite="https://www.php.net/ChangeLog-8.php#8.6.1">
+	<p>CVE-2024-8928: Temporary files left behind by aborted requests can
+	  fill the disk. PHP stores uploaded files and buffered request bodies
+	  in temporary files before the script starts. The CGI, FPM and
+	  LiteSpeed SAPIs skip request shutdown when request startup fails, for
+	  example when parsing a multipart request exceeds memory_limit after
+	  its file parts have been written, so these files are never removed. An
+	  unauthenticated remote attacker can repeat such a request and exhaust
+	  disk space or inodes in the upload or system temporary directory.
+	  Uploads require file_uploads, which is enabled by default. Temporary
+	  files are also left behind when the hard timeout or the hard memory
+	  limit terminates the PHP process. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-128988: Shell escaping bypass with legacy charsets can lead
+	  to command injection. escapeshellcmd(), escapeshellarg() and the
+	  escaping of the fifth argument of mail() copy the bytes of a multibyte
+	  character, as determined by the LC_CTYPE locale, without checking them
+	  for shell metacharacters, and assume that the shell uses the same
+	  charset. With a charset whose trail bytes include ASCII, such as GBK,
+	  GB18030, Big5 or Shift_JIS, selected with setlocale(), inherited by a
+	  locale-aware /bin/sh such as bash, or used as a double-byte Windows
+	  ANSI code page, a metacharacter or the closing quote can remain
+	  unescaped. An attacker who controls data escaped this way for a shell
+	  command can execute arbitrary commands with the privileges of the PHP
+	  process. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-150185: Stale multibyte state in shell escaping can hang
+	  requests on ZTS builds. On thread-safe (ZTS) builds, escapeshellarg()
+	  and escapeshellcmd() keep the multibyte conversion state of the worker
+	  thread between calls and requests. An argument that ends in an
+	  incomplete multibyte character, escaped after the application selected
+	  a multibyte locale such as GBK, GB18030, Big5 or Shift_JIS with
+	  setlocale(), leaves that state pending. Once the locale is restored at
+	  the end of the request, the next call to either function on the same
+	  thread can hang. An attacker who controls such an argument can hang
+	  the worker threads one by one until the server is restarted.
+	  Non-thread-safe builds with glibc are not affected. This issue affects
+	  PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150387: PHP-FPM sample status page XSS via status values
+	  inserted as HTML. The sample status page installed with PHP-FPM
+	  (status.html) inserts the values of the JSON status response into the
+	  page as HTML. An unauthenticated remote attacker can place markup in a
+	  worker's scoreboard entry, for example through the query string of an
+	  ordinary request to any PHP script of the pool, and it runs as
+	  JavaScript in the browser of an operator who later loads status data
+	  in that page. The status endpoint has to be enabled and the operator
+	  has to serve the page, which is not done by default. The script can
+	  read the status data and, on an origin shared with an application, act
+	  with the operator's session. This issue affects PHP versions before
+	  8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14
+	  and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150630: PHP Apache module memory corruption after an included
+	  script is aborted. PHP running as an Apache module (apache2handler)
+	  continues executing a script after a PHP script that it included
+	  through virtual() or a server-side include was aborted by a fatal
+	  error, an exceeded execution time limit or, unless ignore_user_abort
+	  is enabled, a closed client connection. The aborted include leaves
+	  shared variables and the VM stack in an invalid state, so the
+	  including script can access freed values or write out of bounds. A
+	  remote attacker who can abort such an include may crash the worker,
+	  disclose process memory or execute arbitrary code with the privileges
+	  of the Apache worker. PHP-FPM and PHP-CGI are not affected. This issue
+	  affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before
+	  8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150690: OPcache shared cache type confusion can crash PHP
+	  workers. OPcache lets processes or threads read its shared script
+	  cache while another one adds or changes an entry. A new entry can
+	  become visible before all its fields are set, and the data pointer of
+	  a changed entry and the flag describing it are updated separately, so
+	  a reader can treat an entry as a compiled script and access invalid
+	  memory. An unauthenticated remote attacker can increase the chance of
+	  a worker crash by sending concurrent requests while previously
+	  uncached scripts are loaded, for example during a deployment. An
+	  invalid alias chain can make further requests fail until the cache is
+	  cleared. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-150691: JIT memory corruption after a process is terminated
+	  during a compilation. While the OPcache JIT compiles a function or a
+	  trace at run time, it stores pointers to memory of the compiling
+	  process in shared memory. If that process is terminated before the
+	  compilation finishes, other PHP processes sharing the OPcache
+	  instance, as with PHP-FPM or the Apache module, use the stale pointers
+	  in their own compilations. They crash until PHP is restarted, or
+	  corrupt memory, which may allow remote code execution. The JIT has to
+	  be enabled, which is not the default, and an attacker cannot cause the
+	  termination directly. It can follow from an unrelated crash on a
+	  threaded server or from request_terminate_timeout in PHP-FPM. This
+	  issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.*
+	  before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150728: Session files handler leaks path existence in strict
+	  mode. With session.use_strict_mode enabled, which is not the default,
+	  the files session handler checks whether a supplied session ID exists
+	  before validating its characters. A session ID that contains directory
+	  traversal sequences makes this check reach paths outside
+	  session.save_path, and the response, including whether PHP sends a new
+	  session cookie, shows whether the path exists. An unauthenticated
+	  remote attacker can thus test for the existence of files and
+	  directories accessible to PHP, provided that a known, traversable
+	  directory whose name begins with sess_ exists in the session storage
+	  location. File contents are not disclosed. This issue affects PHP
+	  versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-150739: Unbounded loop in DateTimeZone::getTransitions() can
+	  lead to denial of service. DateTimeZone::getTransitions() and
+	  timezone_transitions_get() compute the daylight saving transitions of
+	  a time zone year by year up to the requested end timestamp, without
+	  limiting the number of years. An application that passes a
+	  request-controlled timestamp to them for a time zone with a daylight
+	  saving rule allows an attacker to keep a PHP worker at full CPU load
+	  for hours or indefinitely, or to make it allocate memory until the
+	  hard memory limit terminates the process, which on thread-safe builds
+	  ends every request the process serves. Calls without arguments are not
+	  affected. Only availability is affected. This issue affects PHP
+	  versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151055: SOAP WSDL schema attribute that refers to itself can
+	  crash PHP. The SOAP extension accepts a top-level xsd:attribute
+	  declaration with a ref instead of a name in the schema of a WSDL
+	  document and stores it under the name it refers to. Resolving the
+	  reference then finds the declaration itself and recurses until the
+	  native stack is exhausted and the PHP process is terminated. An
+	  attacker who controls a WSDL that an application loads with SoapClient
+	  or SoapServer, for example through a malicious SOAP service, a WSDL
+	  fetched over plain HTTP or a WSDL location supplied by users, can
+	  crash the process handling the request. On thread-based deployments
+	  other requests in the same process fail as well. This issue affects
+	  PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29,
+	  8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151056: SOAP WSDL schema group references resolved without a
+	  depth limit can crash PHP. The SOAP extension follows xsd:group and
+	  xsd:attributeGroup references in the schema of a WSDL document without
+	  a depth limit. A group that refers back to itself, or a long chain of
+	  grOups that refer to one another, exhausts the native stack and
+	  terminates the PHP process. An attacker who controls a WSDL that an
+	  application loads with SoapClient or SoapServer, for example through a
+	  malicious SOAP service, a WSDL fetched over plain HTTP or a WSDL
+	  location supplied by users, can crash the process handling the
+	  request. On thread-based deployments other requests in the same
+	  process fail as well. This issue affects PHP versions before 8.2.37,
+	  8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and
+	  8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151070: MySQL string escaping bypass with the gb18030 charset
+	  can lead to SQL injection. The MySQL native driver (mysqlnd) does not
+	  escape a gb18030 lead byte that is not followed by a valid
+	  continuation, so the MySQL server can combine it with the backslash
+	  that PHP adds in front of a following quote. On a connection that uses
+	  the gb18030 character set, an attacker who controls a string that is
+	  escaped with mysqli_real_escape_string() or PDO::quote(), or bound to
+	  a PDO_MySQL emulated prepared statement (the default), can end the
+	  string literal and inject SQL, which can expose or modify data in the
+	  database. Statements prepared on the server and other connection
+	  character sets are not affected. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151083: Mysqlnd over-reads in greeting and column definition
+	  packets. The MySQL native driver (mysqlnd), used by mysqli and
+	  PDO_MySQL, reads past the end of a server greeting packet that ends
+	  inside the authentication scramble, and of a result set column
+	  definition packet that is one byte short. A malicious or compromised
+	  MySQL server, or an attacker impersonating it, can recover up to 11
+	  bytes of stale stack or heap memory per connection from the
+	  mysql_native_password response of the client if it knows the account
+	  password or its stored hash, and can learn whether one byte after a
+	  column definition has a specific value. No memory is written. This
+	  issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.*
+	  before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.</p>
+	<p>CVE-2026-151112: PDO Firebird BLOB fetch can return uninitialized
+	  memory. When fetching a BLOB column, the PDO Firebird driver allocates
+	  a string of the length announced by the server without clearing it,
+	  and returns it with that length even when fewer bytes are delivered or
+	  reading the BLOB fails. A malicious or compromised Firebird server, or
+	  an attacker impersonating it on the network path, can thereby make the
+	  column value contain a chosen amount of stale heap memory, which can
+	  hold data of earlier requests and heap addresses. The memory is
+	  disclosed only if the application sends the value somewhere the
+	  attacker can read it, for example back to the database or in a
+	  response. This issue affects PHP versions before 8.2.37, 8.3.* before
+	  8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before
+	  8.6.1.</p>
+	<p>CVE-2026-151113: PHP Apache module use-after-free during internal
+	  redirects. PHP running as an Apache module (apache2handler) can start
+	  and shut down a second PHP request when Apache internally redirects a
+	  request that PHP is still handling. The nested shutdown frees memory
+	  and request state that the first request continues to use. When a
+	  local ErrorDocument 400 is handled by PHP, an unauthenticated remote
+	  attacker can trigger this with a chunked multipart request with
+	  malformed framing sent to any PHP script, which can crash the worker
+	  and may allow arbitrary code execution. Other internal redirects, such
+	  as a PHP-backed ErrorDocument 500, need a trigger in the application.
+	  PHP-FPM and PHP-CGI are not affected. This issue affects PHP versions
+	  before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before
+	  8.5.14 and 8.6.* before 8.6.1.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-8928</cvename>
+      <cvename>CVE-2026-128988</cvename>
+      <cvename>CVE-2026-150185</cvename>
+      <cvename>CVE-2026-150387</cvename>
+      <cvename>CVE-2026-150630</cvename>
+      <cvename>CVE-2026-150690</cvename>
+      <cvename>CVE-2026-150691</cvename>
+      <cvename>CVE-2026-150728</cvename>
+      <cvename>CVE-2026-150739</cvename>
+      <cvename>CVE-2026-151055</cvename>
+      <cvename>CVE-2026-151056</cvename>
+      <cvename>CVE-2026-151070</cvename>
+      <cvename>CVE-2026-151083</cvename>
+      <cvename>CVE-2026-151112</cvename>
+      <cvename>CVE-2026-151113</cvename>
+      <url>https://www.php.net/ChangeLog-8.php#8.6.1</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.5.14</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.4.29</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.3.38</url>
+      <url>https://www.php.net/ChangeLog-8.php#8.2.37</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-18</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="20be6be4-fac4-11f1-9b74-3497f65b111b">
+    <topic>chromium -- security fixes</topic>
+    <affects>
+      <package>
+       <name>chromium</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+      <package>
+       <name>ungoogled-chromium</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+      <package>
+       <name>linux-chrome</name>
+       <range><lt>159.0.8154.112</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+       <p>Chrome Releases reports:</p>
+       <blockquote cite="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html">
+	 <p>This update includes 16 security fixes:</p>
+	 <ul>
+	    <li>Critical CVE-2026-155242: Use after free in FileAPI.</li>
+	    <li>High CVE-2026-155243: Use after free in XML.</li>
+	    <li>High CVE-2026-155244: Incorrect authorization in Downloads.</li>
+	    <li>High CVE-2026-155245: Use after free in Paint.</li>
+	    <li>High CVE-2026-155246: Missing authorization in WebUI.</li>
+	    <li>High CVE-2026-155247: Use after free in Prerender.</li>
+	    <li>High CVE-2026-155248: Use after free in FileSystem.</li>
+	    <li>High CVE-2026-155249: Buffer overflow in Media.</li>
+	    <li>High CVE-2026-155250: Improper state validation in Storage.</li>
+	    <li>High CVE-2026-155251: Concurrent execution using shared resource with improper synchronization in Interstitials.</li>
+	    <li>High CVE-2026-155252: Integer overflow in Scroll.</li>
+	    <li>High CVE-2026-155253: Use after free in Browser.</li>
+	    <li>High CVE-2026-155254: Use after free in Layout.</li>
+	    <li>High CVE-2026-155255: Non-equivalent data transformation in TrustedWebActivities.</li>
+	    <li>Medium CVE-2026-155256: UI misrepresentation in Animation.</li>
+	    <li>Low CVE-2026-155257: Incorrect authorization in Scroll.</li>
+	 </ul>
+       </blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-155242</cvename>
+      <cvename>CVE-2026-155243</cvename>
+      <cvename>CVE-2026-155244</cvename>
+      <cvename>CVE-2026-155245</cvename>
+      <cvename>CVE-2026-155246</cvename>
+      <cvename>CVE-2026-155247</cvename>
+      <cvename>CVE-2026-155248</cvename>
+      <cvename>CVE-2026-155249</cvename>
+      <cvename>CVE-2026-155250</cvename>
+      <cvename>CVE-2026-155251</cvename>
+      <cvename>CVE-2026-155252</cvename>
+      <cvename>CVE-2026-155253</cvename>
+      <cvename>CVE-2026-155254</cvename>
+      <cvename>CVE-2026-155255</cvename>
+      <cvename>CVE-2026-155256</cvename>
+      <cvename>CVE-2026-155257</cvename>
+      <url>https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-18</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2791a54c-fa5a-11f1-98a1-6c3c8c48b2d0">
+    <topic>Racktables -- RCE via init_config()</topic>
+    <affects>
+<package>
+<name>racktables-php82</name>
+<name>racktables-php83</name>
+<name>racktables-php84</name>
+<name>racktables-php85</name>
+<name>racktables-php86</name>
+<range><lt>0.22.1</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Tcpdump Group reports:</p>
+	<blockquote cite="https://nvd.nist.gov/vuln/detail/cve-2026-74910">
+	  <p>.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-74910</cvename>
+      <url>https://github.com/advisories/GHSA-x28p-fjhg-8xmh</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d8b57b00-f9f7-11f1-b557-2cf05da270f3">
+    <topic>Gitlab -- Vulnerability</topic>
+    <affects>
+<package>
+	<name>gitlab-ce</name>
+	<name>gitlab-ee</name>
+	<range><ge>19.6.0</ge><lt>19.6.4</lt></range>
+	<range><ge>19.5.0</ge><lt>19.5.11</lt></range>
+	<range><ge>18.7.0</ge><lt>19.4.13</lt></range>
+</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Gitlab reports:</p>
+	<blockquote cite="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/?nav=19.6.4">
+	  <p>CVE-2026-151084 (vulnerability in exiftool)</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151084</cvename>
+      <url>https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/?nav=19.6.4</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="c40669d2-f619-11f1-b614-df1af777a5b8">
+    <topic>Dolibarr -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>dolibarr</name>
+	<name>dolibarr23</name>
+	<range><lt>23.0.3</lt></range>
+      </package>
+      <package>
+	<name>dolibarr16</name>
+	<name>dolibarr17</name>
+	<name>dolibarr18</name>
+	<name>dolibarr19</name>
+	<name>dolibarr20</name>
+	<name>dolibarr21</name>
+	<name>dolibarr22</name>
+	<range><ge>0</ge></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>GitHub Security Advisories report:</p>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-5cfw-655w-vqp8">
+	  <p>A sandbox bypass in <code>dol_eval_standard()</code> allows an
+	    authenticated administrator to achieve Remote Code Execution (RCE)
+	    by creating a malicious computed extrafield.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w">
+	  <p>An authenticated administrator can execute arbitrary operating
+	    system commands by injecting a malicious payload into the
+	    <code>MAIN_ODT_AS_PDF</code> configuration constant.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-v5fq-cf5m-vwv7">
+	  <p>A SQL Injection vulnerability exists in the Third Party (Company)
+	    update functionality of Dolibarr ERP/CRM.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-2mfj-r695-5h9r">
+	  <p>A Local File Inclusion (LFI) vulnerability has been discovered in
+	    the core AJAX endpoint <code>/core/ajax/selectobject.php</code>.
+	    By manipulating the <code>objectdesc</code> parameter and
+	    exploiting a fail-open logic flaw in the core access control
+	    function <code>restrictedArea()</code>, an authenticated user with
+	    no specific privileges can read the contents of arbitrary non-PHP
+	    files on the server (such as <code>.env</code>,
+	    <code>.htaccess</code>, configuration backups, or logs…).</p>
+	</blockquote>
+	<blockquote cite="https://github.com/advisories/GHSA-j2g9-rprv-hrhc">
+	  <p>In the Website module of Dolibarr ERP &amp; CRM 22.0.4 and below,
+	    the application uses blacklist-based filtering to restrict
+	    dangerous PHP functions related to system command execution. An
+	    authenticated user with permission to edit PHP content can bypass
+	    this filtering, resulting in full remote code execution with the
+	    ability to execute arbitrary operating system commands on the
+	    server.</p>
+	</blockquote>
+	<blockquote cite="https://github.com/advisories/GHSA-rvwr-q5hj-wq7g">
+	  <p>A vulnerability was identified in Dolibarr ERP CRM up to 23.0.2.
+	    This affects the function _checkValForAPI of the file
+	    htdocs/expedition/class/expedition.class.php of the component
+	    Shipments API Endpoint. The manipulation of the argument fields
+	    leads to sql injection.</p>
+	</blockquote>
+	<p>Upstream supports only the last two major versions. The 16 to 22
+	  branches receive no fixes.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-5cfw-655w-vqp8</url>
+      <cvename>CVE-2026-23500</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-w5j3-8fcr-h87w</url>
+      <cvename>CVE-2026-33944</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-v5fq-cf5m-vwv7</url>
+      <cvename>CVE-2026-34036</cvename>
+      <url>https://github.com/Dolibarr/dolibarr/security/advisories/GHSA-2mfj-r695-5h9r</url>
+      <cvename>CVE-2026-31019</cvename>
+      <url>https://github.com/advisories/GHSA-j2g9-rprv-hrhc</url>
+      <cvename>CVE-2026-7688</cvename>
+      <url>https://github.com/advisories/GHSA-rvwr-q5hj-wq7g</url>
+    </references>
+    <dates>
+      <discovery>2026-03-27</discovery>
+      <entry>2026-12-16</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0b6cd704-f9da-11f1-b1b0-ace2d30de67a">
+    <topic>SOGo -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>sogo-mysql</name>
+	<name>sogo-mysqlactivesync</name>
+	<name>sogo-pgsql</name>
+	<name>sogo-pgsqlactivesync</name>
+	<range><lt>5.12.14</lt></range>
+      </package>
+      <package>
+	<name>sope-mysql</name>
+	<name>sope-pgsql</name>
+	<range><lt>5.12.14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The SOGo developers report:</p>
+	<blockquote cite="https://www.sogo.nu/news/2026/sogo-v51214-released.html">
+	  <p>Several vulnerabilities, some critical, have been reported and
+	    fixed in this version 5.12.14 [...]</p>
+	  <ul>
+	    <li>Add limits to TOTP attempts and password recovery</li>
+	    <li>Possible sieve injection</li>
+	    <li>Always check S/MIME certificates before storing them</li>
+	    <li>Add timeout param to IMAP and SMTP queries (new settings
+	      NGImap4ConnectionTimeout and NGSmtpConnectionTimeout)</li>
+	    <li>Prevent different scenario where a worker can crash (DDOS
+	      attack)</li>
+	    <li>Script injection via custom theme</li>
+	  </ul>
+	</blockquote>
+	<p>The CVE records state that versions before 5.12.13 are affected.
+	  Apart from CVE-2026-130066, which was fixed in 5.12.13, the fixes
+	  are in 5.12.14. The IMAP and SMTP timeouts are implemented in
+	  SOPE.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://www.sogo.nu/news/2026/sogo-v51214-released.html</url>
+      <cvename>CVE-2026-127111</cvename>
+      <cvename>CVE-2026-127121</cvename>
+      <cvename>CVE-2026-127131</cvename>
+      <cvename>CVE-2026-127135</cvename>
+      <cvename>CVE-2026-127141</cvename>
+      <cvename>CVE-2026-127145</cvename>
+      <cvename>CVE-2026-130066</cvename>
+    </references>
+    <dates>
+      <discovery>2026-11-12</discovery>
+      <entry>2026-12-16</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="e3d318e1-b835-442d-a29d-e341e8bd5007">
+    <topic>couchdb -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>couchdb3</name>
+	<range><lt>3.5.3</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Apache CouchDB reports:</p>
+	<blockquote cite="https://docs.couchdb.org/en/latest/cve/index.html">
+	  <p>CouchDB's weatherreport module used unsanitised configuration
+	  values to construct shell commands, allowing admins to run
+	  commands as the CouchDB user. Gzip decompression of request
+	  bodies was not bounded for unauthenticated endpoints, allowing
+	  out-of-memory conditions. The replicator followed HTTP redirects
+	  indefinitely, allowing denial of service. Crafted sequence values
+	  could exhaust the Erlang atom table and abort the VM. The
+	  admin-only restriction on prefixed _users and _replicator
+	  databases was not enforced. Credentials in object-form
+	  replication URLs were not obfuscated for non-owners.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-86471</cvename>
+      <cvename>CVE-2026-90797</cvename>
+      <cvename>CVE-2026-90798</cvename>
+      <cvename>CVE-2026-90799</cvename>
+      <cvename>CVE-2026-90800</cvename>
+      <cvename>CVE-2026-107755</cvename>
+      <url>https://docs.couchdb.org/en/latest/cve/index.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-10</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="7d3dcbc4-cb54-41e6-a625-4f3608494d65">
+    <topic>couchdb -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>couchdb3</name>
+	<range><lt>3.5.4</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Apache CouchDB reports:</p>
+	<blockquote cite="https://lists.apache.org/thread/g4mrs3p3dopqomf9yvgd7cvlqb7zv0k2">
+	  <p>CouchDB 3.5.4 fixes several vulnerabilities. Details will be
+	   published once the embargo lifts.</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-121605</cvename>
+      <cvename>CVE-2026-141361</cvename>
+      <cvename>CVE-2026-147182</cvename>
+      <cvename>CVE-2026-147194</cvename>
+      <cvename>CVE-2026-147195</cvename>
+      <cvename>CVE-2026-147196</cvename>
+      <cvename>CVE-2026-147197</cvename>
+      <cvename>CVE-2026-147198</cvename>
+      <cvename>CVE-2026-147205</cvename>
+      <url>https://lists.apache.org/thread/g4mrs3p3dopqomf9yvgd7cvlqb7zv0k2</url>
+      <url>https://docs.couchdb.org/en/latest/whatsnew/3.5.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-15</entry> <!-- publication/embargo date -->
+    </dates>
+  </vuln>
+
+  <vuln vid="a03ff7a2-f7e4-11f1-9f41-4528bf872a3a">
+    <topic>Stalwart -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>stalwart</name>
+	<range><lt>1.3.0</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Stalwart 1.3.0 changelog reports:</p>
+	<blockquote cite="https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0">
+	  <ul>
+	    <li>An RSVP link only updates the attendee's copy organized by
+	      the link's organizer, not another event with the same
+	      UID.</li>
+	    <li>EventSource, WebSocket and push subscription notifications
+	      only cover data types the app password or API key may
+	      read.</li>
+	    <li>A WebSocket is closed when the account's group memberships
+	      or permissions change, so a removed member stops receiving
+	      the group's push notifications.</li>
+	    <li>Sharing: a mailbox sharee can no longer grant rights it
+	      does not hold itself, over JMAP Mailbox/set or IMAP
+	      SETACL.</li>
+	    <li>DMARC uses the author domain a mail client shows: a control
+	      character in a From address makes it invalid, a comment or
+	      folded line inside the domain no longer cuts it short, and
+	      unauthenticated messages whose From gives no valid author
+	      domain are rejected.</li>
+	    <li>COPY of a whole calendar and MOVE of an event into another
+	      account apply the hidden attendees view, as a single event
+	      COPY already did.</li>
+	    <li>The acl-principal-prop-set REPORT requires the collection's
+	      PROPFIND permission.</li>
+	    <li>A PUT that fails with 412 only returns the stored resource
+	      for Prefer: return=representation when the caller may read
+	      it.</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-9p88-m4rm-chmq</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-qx7r-2j72-4q9f</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-595p-p23g-vmww</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-ghcg-xp2h-7pw4</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-38gc-j5wg-226f</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-j8q8-7gp2-3fvx</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-whgm-9wf9-v2hh</url>
+      <url>https://github.com/stalwartlabs/stalwart/security/advisories/GHSA-qwhw-69fg-jr4w</url>
+      <url>https://github.com/stalwartlabs/stalwart/releases/tag/v1.3.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-14</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2cfef148-f7fa-11f1-9dbd-771f9ab30480">
+    <topic>miniupnpd -- Divide by zero in SSDP M-SEARCH handling</topic>
+    <affects>
+      <package>
+	<name>miniupnpd</name>
+	<range><lt>2.3.12,1</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>When miniupnpd is built with the UPNP_STRICT option, an
+	  SSDP M-SEARCH request with an MX header value of 0 leads to
+	  a division by zero in ProcessSSDPData() when the response
+	  delay is computed.  An unauthenticated attacker on the local
+	  network can crash the daemon with a single multicast
+	  datagram, denying UPnP IGD service.  Builds without the
+	  UPNP_STRICT option (the default) are not affected.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-107159</cvename>
+      <url>https://www.vulncheck.com/advisories/miniupnpd-through-2.3.11-divide-by-zero-dos-via-ssdp-m-search-mx-header</url>
+      <url>https://github.com/miniupnp/miniupnp/commit/8f13b7a5843f5270db684099c0a083f98869636a</url>
+    </references>
+    <dates>
+      <discovery>2026-10-03</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="06be5345-f7a8-11f1-9cbe-3c7c3fba4204">
+    <topic>p5-TimeDate -- Inefficient Algorithmic/Regular Expression Complexity</topic>
+    <affects>
+	<package>
+	  <name>p5-TimeDate</name>
+	  <range><lt>2.37</lt></range>
+	</package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>TimeDate Project reports:</p>
+	<blockquote cite="https://metacpan.org/release/ATOOMIC/TimeDate-2.37/source/Changes">
+	  <ul>
+	    <li>CVE-2026-124547 / GHSA-g2g8-x385-9cv3: str2time() and strptime() strip
+		parenthesised comments in one linear pass (nested parens were quadratic)
+		and return empty for input longer than 1024 characters.</li>
+	    <li>CVE-2026-124548 / GHSA-7m4f-44h5-c839: str2time() and strptime() no longer take
+		quadratic time on a number followed by a long whitespace run and no month
+		name (day-then-month regex backtracked over every split of the run).<br/>
+		str2time() and strptime() no longer take quadratic time on a long run of
+		repeated month or day name prefixes (such as "janjanjan...").</li>
+	  </ul>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124547</cvename>
+      <cvename>CVE-2026-124548</cvename>
+      <url>https://metacpan.org/release/ATOOMIC/TimeDate-2.37/source/Changes</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-124547</url>
+      <url>https://nvd.nist.gov/vuln/detail/cve-2026-124548</url>
+    </references>
+    <dates>
+      <discovery>2026-12-13</discovery>
+      <entry>2026-12-14</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="9386dfe0-f73b-11f1-84ab-74563cf85f9d">
+    <topic>ssldump -- Private key passphrase visible in process arguments</topic>
+    <affects>
+      <package>
+	<name>ssldump</name>
+	<range><lt>2.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CIRCL reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-150727">
+	  <p>When ssldump is used to decrypt traffic protected by an
+	  encrypted private key, the key's passphrase can be supplied
+	  on the command line with the -p option.  Command-line
+	  arguments are readable by other local users through ordinary
+	  process-inspection interfaces such as ps and
+	  /proc/&lt;pid&gt;/cmdline on many systems.  Consequently, a
+	  local attacker who can observe the process table may read
+	  the passphrase while ssldump runs, exposing a sensitive
+	  credential.  This could allow an unauthorized local user to
+	  decrypt captured traffic or otherwise misuse the protected
+	  private key.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150727</cvename>
+      <url>https://github.com/adulau/ssldump/commit/3cabcb7c393fad0ebe5b81884dc590083e598d4c</url>
+      <url>https://github.com/adulau/ssldump/releases/tag/v2.0</url>
+    </references>
+    <dates>
+      <discovery>2026-12-12</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="01ed9906-f6f3-11f1-9eec-58d812477294">
+  <topic>mailpit --Unbounded memory amplification in `/proxy` CSS rewriting via long stylesheet URLs enables single-request OOM DoS</topic>
+  <affects>
+    <package>
+	<name>mailpit</name>
+	<range>
+	  <ge>1.8.3</ge>
+	  <lt>1.35.1</lt>
+	</range>
+    </package>
+  </affects>
+  <description>
+     <body xmlns="http://www.w3.org/1999/xhtml">
+     <p>Mailpit author reports:</p>
+     <blockquote cite="https://github.com/axllent/mailpit/security/advisories/GHSA-9m8h-fcwh-x67p">
+	<p>ProxyHandler in server/handlers/proxy.go enforces
+	maxProxyCSSSize (2 MiB), maxCSSAssets (1000 unique assets),
+	and maxConcurrentCSSRewrites (4) to prevent out-of-memory
+	(OOM) crashes when rewriting proxied stylesheets. However,
+	rewriteCSS imposes no upper bound on rewritten output
+	size, recordAsset does not count duplicate URLs against
+	maxCSSAssets, and neither buildAssets nor CheckRedirect
+	bounds stylesheet or redirect URL length.  As a result,
+	a single email referencing an external stylesheet (or
+	redirecting via HTTP 302 to a long URL) that serves a
+	small CSS body (&lt;= 2 MiB) filled with repeated short
+	url(x) tokens amplifies memory usage by 1,000x+ in a
+	single /proxy request.</p>
+     </blockquote>
+     </body>
+  </description>
+  <references>
+    <url>https://github.com/axllent/mailpit/security/advisories/GHSA-9m8h-fcwh-x67p</url>
+  </references>
+  <dates>
+    <discovery>2026-12-13</discovery>
+    <entry>2026-12-13</entry>
+  </dates>
+  </vuln>
+
+  <vuln vid="d36fde7e-f6d7-11f1-abde-8447094a420f">
+    <topic>WeeChat -- Out of bounds read</topic>
+    <affects>
+      <package>
+	<name>weechat</name>
+	<range><lt>4.10.6</lt></range>
+      </package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The WeeChat project reports:</p>
+	<blockquote cite="https://github.com/weechat/weechat/releases/tag/v4.10.6">
+	  <p>out-of-bounds read and write when displaying a WeeChat color code with an invalid background color, which could be received from a remote relay</p>
+	</blockquote>
+	</body>
+    </description>
+    <references>
+      <url>https://github.com/weechat/weechat/releases/tag/v4.10.6</url>
+    </references>
+    <dates>
+      <discovery>2026-12-13</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="86dbbfc1-f6c2-11f1-8ead-93299b7f89e8">
+    <topic>fluidsynth -- out-of-bounds write via SoundFont modulator destination</topic>
+    <affects>
+      <package>
+	<name>fluidsynth</name>
+	<range><lt>2.6.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>VulnCheck reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-111123">
+	  <p>FluidSynth contains an out-of-bounds write vulnerability that
+	    allows attackers to corrupt heap and stack memory by supplying
+	    unvalidated SoundFont modulator destination values. Attackers can
+	    craft an SF2 file with PMOD/IMOD destinations of 63 to 255 that,
+	    when loaded and played, write past the voice generator array and
+	    updated_gen_bit, causing memory corruption and crashes.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111123</cvename>
+      <url>https://github.com/FluidSynth/fluidsynth/security/advisories/GHSA-xx3f-mq9p-5prg</url>
+      <url>https://github.com/FluidSynth/fluidsynth/releases/tag/v2.6.3</url>
+      <url>https://github.com/FluidSynth/fluidsynth/pull/1900</url>
+      <url>https://github.com/FluidSynth/fluidsynth/pull/1901</url>
+    </references>
+    <dates>
+      <discovery>2026-10-15</discovery>
+      <entry>2026-12-13</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0209e966-f57d-11f1-ba22-a0369f7f7be0">
     <topic>nginx -- multiple vulnerabilities</topic>
     <affects>

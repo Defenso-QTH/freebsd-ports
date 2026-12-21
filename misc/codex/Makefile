@@ -1,6 +1,7 @@
 PORTNAME=	codex
 DISTVERSIONPREFIX=	rust-v
-DISTVERSION=	0.177.1
+DISTVERSION=	0.177.4
+PORTREVISION=	1
 CATEGORIES=	misc devel
 DIST_SUBDIR=	${PORTNAME}
 EXTRACT_ONLY=	${DISTFILE_DEFAULT} \
@@ -98,6 +99,13 @@ COMPLETIONS_DESC=	Build and/or install shell completions
 COMPLETIONS_PLIST_FILES=etc/bash_completion.d/${PORTNAME} \
 			share/fish/completions/${PORTNAME}.fish \
 			share/zsh/site-functions/_${PORTNAME}
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64
+PATCH_DEPENDS=	${LOCALBASE}/sbin/icupkg:devel/icu
+ICUDATA_MAJOR=	${WRKSRC_crate_deno_core_icudata:T:R:E}
+.endif
 
 V8_GH_ACCOUNT=		openai-oss-forks
 V8_GH_PROJECT=		rusty_v8
@@ -265,6 +273,15 @@ post-patch:
 		${BUILD_WRKSRC}/tui/src/ui_tree/visual_fixture_tests.rs \
 		${BUILD_WRKSRC}/tui/tests/suite/job_control_tests.rs \
 		${BUILD_WRKSRC}/utils/pty/src/tests.rs
+.if ${ARCH} == powerpc64
+# ICU refuses data that is not in the host byte order
+	@${CP} ${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat \
+		${WRKDIR}/icudt${ICUDATA_MAJOR}l.dat
+	@${LOCALBASE}/sbin/icupkg -tb --ignore-deps \
+		${WRKDIR}/icudt${ICUDATA_MAJOR}l.dat ${WRKDIR}/icudt${ICUDATA_MAJOR}b.dat
+	@${CP} ${WRKDIR}/icudt${ICUDATA_MAJOR}b.dat \
+		${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat
+.endif
 
 post-build-COMPLETIONS-on:
 	@${MKDIR} ${WRKSRC}/completions

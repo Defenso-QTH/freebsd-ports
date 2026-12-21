@@ -355,10 +355,9 @@ cwagent:*:410:
 uhub:*:411:
 paseo-relay:*:412:
 paseo-hub:*:413:
-outline:*:414:
+certimate:*:414:
 seerr:*:415:
-# free: 415
-# free: 416
+outline:*:416:
 # free: 417
 # free: 418
 # free: 419
@@ -585,7 +584,7 @@ xapsd:*:625:
 caldavd:*:639:
 # free: 640
 monkeysphere:*:641:
-# free: 642
+beszel:*:642:
 # free: 643
 # free: 644
 # free: 645
@@ -744,9 +743,9 @@ healthchecks:*:790:
 # free: 798
 # free: 799
 clickhouse:*:800:
-# free: 801
+yarilo:*:801:
 languagetool:*:802:
-# free: 803
+nginxpm:*:803:
 # free: 804
 # free: 805
 act_runner:*:806:

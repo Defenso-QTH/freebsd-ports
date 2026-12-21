@@ -848,6 +848,7 @@
     SUBDIR += photopc
     SUBDIR += photoqt
     SUBDIR += phototonic
+    SUBDIR += php-bacon-qr-code
     SUBDIR += php-facedetect
     SUBDIR += php-geos
     SUBDIR += php-qrencode
@@ -1254,6 +1255,7 @@
     SUBDIR += skanpage
     SUBDIR += skia
     SUBDIR += skia124
+    SUBDIR += slang
     SUBDIR += spirv-cross
     SUBDIR += spirv-headers
     SUBDIR += spirv-tools
