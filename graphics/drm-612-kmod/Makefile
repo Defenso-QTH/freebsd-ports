@@ -26,7 +26,7 @@ PATCH_STRIP=	-p1
 USE_GITHUB=	yes
 GH_ACCOUNT=	Defenso-QTH
 GH_PROJECT=	drm-kmod
-GH_TAGNAME=	3d6fc42cd4e4b2920d5331929d0ec9961b535ec9
+GH_TAGNAME=	20a525b6d866e5754dffb6662131e8817a31f234
 
 .include <bsd.port.options.mk>
 
