@@ -1,0 +1,9 @@
+TIMESTAMP = 1798633916
+SHA256 (qcabt-firmware-20261224/nvm_usb_00130201.bin) = 2e4c1a764b07fd87c8d7a0dd18bb4c1abfa7a86246429c846a6d7731d36c3679
+SIZE (qcabt-firmware-20261224/nvm_usb_00130201.bin) = 6683
+SHA256 (qcabt-firmware-20261224/nvm_usb_00130201_gf.bin) = 59052bce0444fc35028aea8a854d31adb738a0ffd6ec5fbd4df54e6cf5475af8
+SIZE (qcabt-firmware-20261224/nvm_usb_00130201_gf.bin) = 6523
+SHA256 (qcabt-firmware-20261224/rampatch_usb_00130201.bin) = 10bb07a4c8d0e38d4fae9f6f5c10c51b54308fefe58d5587e3a3bb14b8fdb3c0
+SIZE (qcabt-firmware-20261224/rampatch_usb_00130201.bin) = 163308
+SHA256 (qcabt-firmware-20261224/LICENSE.QualcommAtheros-ath10k) = 337a55102138d7baa143ee4a4c6c91693e0113fece35d380b2a12109e8c23b3f
+SIZE (qcabt-firmware-20261224/LICENSE.QualcommAtheros-ath10k) = 2713
