@@ -1,6 +1,6 @@
 PORTNAME=	drm-612-kmod
 DISTVERSION=	${DRM_KMOD_DISTVERSION}
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	graphics kld
 
 .include "Makefile.version"
@@ -26,7 +26,7 @@ PATCH_STRIP=	-p1
 USE_GITHUB=	yes
 GH_ACCOUNT=	Defenso-QTH
 GH_PROJECT=	drm-kmod
-GH_TAGNAME=	20a525b6d866e5754dffb6662131e8817a31f234
+GH_TAGNAME=	27c98ca009c55bbc7693afe27ba2794138596750
 
 .include <bsd.port.options.mk>
 
