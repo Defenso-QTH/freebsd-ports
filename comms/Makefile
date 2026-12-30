@@ -161,6 +161,7 @@
     SUBDIR += py-streamdeck
     SUBDIR += py-xmodem
     SUBDIR += pyla
+    SUBDIR += qcabt-firmware
     SUBDIR += qico
     SUBDIR += qpage
     SUBDIR += qrq
