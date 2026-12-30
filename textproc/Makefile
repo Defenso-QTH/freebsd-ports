@@ -139,6 +139,7 @@
     SUBDIR += cy-hunspell
     SUBDIR += da-aspell
     SUBDIR += dadadodo
+    SUBDIR += dart-sass
     SUBDIR += dasel
     SUBDIR += datamash
     SUBDIR += db2latex
@@ -975,6 +976,7 @@
     SUBDIR += p5-Text-Locus
     SUBDIR += p5-Text-Lorem
     SUBDIR += p5-Text-Markdown
+    SUBDIR += p5-Text-Markdown-Discount
     SUBDIR += p5-Text-MarkdownTable
     SUBDIR += p5-Text-Match-FastAlternatives
     SUBDIR += p5-Text-Metaphone
@@ -1962,7 +1964,6 @@
     SUBDIR += rubygem-cucumber-gherkin39
     SUBDIR += rubygem-cucumber-gherkin42
     SUBDIR += rubygem-cucumber-html-formatter
-    SUBDIR += rubygem-cucumber-html-formatter22
     SUBDIR += rubygem-cucumber-html-formatter23
     SUBDIR += rubygem-cucumber-html-formatter24
     SUBDIR += rubygem-dartsass
@@ -2096,6 +2097,7 @@
     SUBDIR += rubygem-representable
     SUBDIR += rubygem-reverse_markdown
     SUBDIR += rubygem-rexml
+    SUBDIR += rubygem-rexml-gitlab
     SUBDIR += rubygem-ri_cal
     SUBDIR += rubygem-rly
     SUBDIR += rubygem-rmmseg-cpp

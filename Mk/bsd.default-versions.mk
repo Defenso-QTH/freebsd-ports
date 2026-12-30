@@ -20,7 +20,7 @@ LOCALBASE?=	/usr/local
 .  for lang in APACHE BDB COROSYNC EBUR128 EMACS FIREBIRD FORTRAN FPC GCC \
 	GHOSTSCRIPT GL GO GUILE IMAGEMAGICK JAVA KDE_PLASMA LAZARUS LIBRSVG2 \
 	LINUX LLVM LUA LUAJIT MONO MYSQL NINJA NODEJS OPENLDAP PERL5 PGSQL PHP \
-	PYCRYPTOGRAPHY PYTHON PYTHON2 RUBY RUST SAMBA SSL TCLTK VARNISH VINYL
+	PYCRYPTOGRAPHY PYTHON RUBY RUST SAMBA SSL TCLTK VARNISH VINYL
 .    if defined(${lang}_DEFAULT)
 ERROR+=	"The variable ${lang}_DEFAULT is set and it should only be defined through DEFAULT_VERSIONS+=${lang:tl}=${${lang}_DEFAULT} in /etc/make.conf"
 .    endif
@@ -131,7 +131,7 @@ MYSQL_DEFAULT?=		8.4
 NINJA_DEFAULT?=		ninja
 # Possible value: 22, 24, 26, current, lts (Note: current = 26 and lts = 24)
 NODEJS_DEFAULT?=	lts
-# Possible value: 25, 26, 27
+# Possible values: 26, 27
 OPENLDAP_DEFAULT?=	26
 # Possible values: 5.40, 5.42, 5.44, devel
 .  if !exists(${LOCALBASE}/bin/perl) || (!defined(_PORTS_ENV_CHECK) && \
@@ -164,8 +164,6 @@ PYCRYPTOGRAPHY_DEFAULT?=	legacy
 .  endif
 # Possible values: 3.11, 3.12, 3.13, 3.13t, 3.14, 3.14t, 3.15
 PYTHON_DEFAULT?=	3.12
-# Possible values: 2.7
-PYTHON2_DEFAULT?=	2.7
 # Possible values: 3.3, 3.4, 4.0
 RUBY_DEFAULT?=		3.4
 # Possible values: rust, rust-nightly

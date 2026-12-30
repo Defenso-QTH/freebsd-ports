@@ -81,8 +81,10 @@
     SUBDIR += badwolf
     SUBDIR += baikal
     SUBDIR += bareos-webui
+    SUBDIR += bareos-webui-vue
     SUBDIR += bareos23-webui
     SUBDIR += bareos24-webui
+    SUBDIR += bareos25-webui
     SUBDIR += beehive
     SUBDIR += bluefish
     SUBDIR += bombadillo
@@ -388,6 +390,7 @@
     SUBDIR += linux-rl9-webkit2gtk3-jsc
     SUBDIR += linux-vieb
     SUBDIR += linux-widevine-cdm
+    SUBDIR += litehtml
     SUBDIR += litmus
     SUBDIR += littlefedi
     SUBDIR += llhttp
@@ -493,11 +496,9 @@
     SUBDIR += mod_webauth
     SUBDIR += mod_webkit
     SUBDIR += mod_wsgi
-    SUBDIR += mod_wsgi4
     SUBDIR += mod_xsendfile
     SUBDIR += mohawk
     SUBDIR += moin2
-    SUBDIR += moinmoin
     SUBDIR += moinmoincli
     SUBDIR += mongoose
     SUBDIR += monolith
@@ -506,6 +507,7 @@
     SUBDIR += moodle52
     SUBDIR += moodle53
     SUBDIR += morty
+    SUBDIR += mullvad-browser
     SUBDIR += multisort
     SUBDIR += multiwatch
     SUBDIR += mybb
@@ -945,7 +947,6 @@
     SUBDIR += p5-FurlX-Coro
     SUBDIR += p5-Gantry
     SUBDIR += p5-Gazelle
-    SUBDIR += p5-Geo-Caching
     SUBDIR += p5-Google-Search
     SUBDIR += p5-Gungho
     SUBDIR += p5-GunghoX-FollowLinks
@@ -1460,7 +1461,6 @@
     SUBDIR += p5-WebService-GData
     SUBDIR += p5-WebService-Google-Reader
     SUBDIR += p5-WebService-Google-Sets
-    SUBDIR += p5-WebService-IMDB
     SUBDIR += p5-WebService-ISBNDB
     SUBDIR += p5-WebService-MoviePosterDB
     SUBDIR += p5-WebService-MusicBrainz
@@ -1758,8 +1758,6 @@
     SUBDIR += py-django-libsass
     SUBDIR += py-django-markdownx
     SUBDIR += py-django-markwhat
-    SUBDIR += py-django-mezzanine-filebrowser
-    SUBDIR += py-django-mezzanine-grappelli
     SUBDIR += py-django-model-utils
     SUBDIR += py-django-modelcluster
     SUBDIR += py-django-mptt
@@ -1971,7 +1969,6 @@
     SUBDIR += py-inlinestyler
     SUBDIR += py-internetarchive
     SUBDIR += py-jh2
-    SUBDIR += py-jonpy
     SUBDIR += py-kiss-headers
     SUBDIR += py-klein
     SUBDIR += py-laces
@@ -2181,6 +2178,7 @@
     SUBDIR += restbed
     SUBDIR += restinio
     SUBDIR += retawq
+    SUBDIR += rspack-binding
     SUBDIR += rss-bridge
     SUBDIR += rsskit
     SUBDIR += rssroll
@@ -2247,7 +2245,6 @@
     SUBDIR += rubygem-cal-heatmap-rails
     SUBDIR += rubygem-carrierwave
     SUBDIR += rubygem-carrierwave-gitlab
-    SUBDIR += rubygem-carrierwave1
     SUBDIR += rubygem-cgi
     SUBDIR += rubygem-cgi_multipart_eof_fix
     SUBDIR += rubygem-chosen-rails
@@ -2556,6 +2553,7 @@
     SUBDIR += rubygem-rdf
     SUBDIR += rubygem-rdf-normalize
     SUBDIR += rubygem-redcloth
+    SUBDIR += rubygem-redcloth-gitlab
     SUBDIR += rubygem-redis-rack
     SUBDIR += rubygem-redis-rack-gitlab
     SUBDIR += rubygem-redis-rack2

@@ -1,7 +1,6 @@
 PORTNAME=	codex
 DISTVERSIONPREFIX=	rust-v
-DISTVERSION=	0.177.4
-PORTREVISION=	1
+DISTVERSION=	0.180.0
 CATEGORIES=	misc devel
 DIST_SUBDIR=	${PORTNAME}
 EXTRACT_ONLY=	${DISTFILE_DEFAULT} \
@@ -36,6 +35,8 @@ USE_GNOME=	glib20
 
 SHEBANG_FILES=	\
 		codex-rs/app-server-protocol/scripts/write_schema_fixtures.py \
+		codex-rs/linux-sandbox/tests/suite/credential_file_probe.py \
+		codex-rs/scripts/build_cargo_v8.py \
 		codex-rs/scripts/run_locked_python_tool.py \
 		codex-rs/skills/src/assets/samples/create-statusline/assets/statusline.py \
 		codex-rs/skills/src/assets/samples/imagegen/scripts/image_gen.py \
@@ -52,6 +53,7 @@ SHEBANG_FILES=	\
 		codex-rs/tui/tools/ui_tree/fixture_layout.py \
 		codex-rs/tui/tools/ui_tree/layout_assertions.py \
 		codex-rs/tui/tools/ui_tree/layout_expectations.py \
+		codex-rs/tui/tools/ui_tree/layout_facts.py \
 		codex-rs/tui/tools/ui_tree/layout_profile.py \
 		codex-rs/tui/tools/ui_tree/test_digests.py \
 		codex-rs/tui/tools/ui_tree/test_fixture_layout.py \
@@ -152,6 +154,7 @@ post-patch:
 		WRKSRC=${WRKSRC_crate_mxc-sdk} do-patch
 	@${BSDMAKE} PATCHDIR=${PATCHDIR}/rusty_v8 \
 		WRKSRC=${WRKSRC_crate_v8} do-patch
+.ifndef MAINTAINER_MODE
 	@${REINPLACE_CMD} -e 's|/bin/bash|${LOCALBASE}&|' \
 		${BUILD_WRKSRC}/app-server/tests/suite/v2/environment_info.rs \
 		${BUILD_WRKSRC}/cli/src/debug_sandbox/pid_tracker.rs \
@@ -181,7 +184,6 @@ post-patch:
 		${BUILD_WRKSRC}/core/tests/suite/unified_exec_stdin_approval.rs \
 		${BUILD_WRKSRC}/core/tests/suite/unified_exec_stdin_review_size.rs \
 		${BUILD_WRKSRC}/core/tests/suite/user_notification.rs \
-		${BUILD_WRKSRC}/exec-server/README.md \
 		${BUILD_WRKSRC}/exec-server/src/environment/discovery_v2_tests.rs \
 		${BUILD_WRKSRC}/exec-server/src/local_process.rs \
 		${BUILD_WRKSRC}/exec-server/src/process_sandbox_tests.rs \
@@ -190,6 +192,9 @@ post-patch:
 		${BUILD_WRKSRC}/exec-server/tests/common/fake_bwrap.rs \
 		${BUILD_WRKSRC}/exec-server/tests/exec_process.rs \
 		${BUILD_WRKSRC}/hooks/src/engine/command_runner_tests.rs \
+		${BUILD_WRKSRC}/linux-sandbox/tests/suite/bwrap_path.rs \
+		${BUILD_WRKSRC}/sandboxing/src/seatbelt_credential_files_tests.rs \
+		${BUILD_WRKSRC}/sandboxing/src/seatbelt_tests.rs \
 		${BUILD_WRKSRC}/shell-command/src/parse_command.rs \
 		${BUILD_WRKSRC}/shell-command/src/shell_detect.rs \
 		${BUILD_WRKSRC}/shell-command/src/shell_snapshot_tests.rs \
@@ -206,6 +211,7 @@ post-patch:
 		${BUILD_WRKSRC}/app-server/tests/suite/v2/thread_shell_command.rs \
 		${BUILD_WRKSRC}/app-server/tests/suite/v2/turn_interrupt.rs \
 		${BUILD_WRKSRC}/app-server/tests/suite/v2/turn_start.rs \
+		${BUILD_WRKSRC}/cli/tests/exec_mcp_shutdown.rs \
 		${BUILD_WRKSRC}/cli/tests/sandbox_tty.rs \
 		${BUILD_WRKSRC}/config/src/config_requirements_tests.rs \
 		${BUILD_WRKSRC}/config/src/hooks_tests.rs \
@@ -236,6 +242,7 @@ post-patch:
 		${BUILD_WRKSRC}/core/tests/suite/network_approval_completion.rs \
 		${BUILD_WRKSRC}/core/tests/suite/openai_file_mcp.rs \
 		${BUILD_WRKSRC}/core/tests/suite/remote_env.rs \
+		${BUILD_WRKSRC}/core/tests/suite/scenarios_dynamic_tools.rs \
 		${BUILD_WRKSRC}/core/tests/suite/scenarios_guardian_direct_review.rs \
 		${BUILD_WRKSRC}/core/tests/suite/subagent_notifications.rs \
 		${BUILD_WRKSRC}/core/tests/suite/token_budget.rs \
@@ -251,6 +258,7 @@ post-patch:
 		${BUILD_WRKSRC}/hooks/src/engine/mod_tests.rs \
 		${BUILD_WRKSRC}/hooks/src/events/compact.rs \
 		${BUILD_WRKSRC}/hooks/src/events/post_tool_use.rs \
+		${BUILD_WRKSRC}/linux-sandbox/tests/suite/credential_file_tests.rs \
 		${BUILD_WRKSRC}/linux-sandbox/tests/suite/daemon_sockets_tests.rs \
 		${BUILD_WRKSRC}/linux-sandbox/tests/suite/managed_proxy.rs \
 		${BUILD_WRKSRC}/linux-sandbox/tests/suite/managed_proxy_unix_sockets_tests.rs \
@@ -273,6 +281,7 @@ post-patch:
 		${BUILD_WRKSRC}/tui/src/ui_tree/visual_fixture_tests.rs \
 		${BUILD_WRKSRC}/tui/tests/suite/job_control_tests.rs \
 		${BUILD_WRKSRC}/utils/pty/src/tests.rs
+.endif
 .if ${ARCH} == powerpc64
 # ICU refuses data that is not in the host byte order
 	@${CP} ${WRKSRC_crate_deno_core_icudata}/src/icudtl.dat \

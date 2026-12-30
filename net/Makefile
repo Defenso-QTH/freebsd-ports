@@ -534,6 +534,7 @@
     SUBDIR += nekobox
     SUBDIR += nemesis
     SUBDIR += netatalk4
+    SUBDIR += netavark
     SUBDIR += netcat
     SUBDIR += netcode
     SUBDIR += netdiscover
@@ -1155,7 +1156,6 @@
     SUBDIR += py-python-openstackclient
     SUBDIR += py-python-socks
     SUBDIR += py-python-twitter
-    SUBDIR += py-pyu2f
     SUBDIR += py-pyvmomi
     SUBDIR += py-pyzmq
     SUBDIR += py-qt5-networkauth
@@ -1194,6 +1194,7 @@
     SUBDIR += py-transip
     SUBDIR += py-trio
     SUBDIR += py-trio-websocket
+    SUBDIR += py-tsp-client
     SUBDIR += py-tweepy
     SUBDIR += py-twitter-tools
     SUBDIR += py-txamqp
@@ -1702,7 +1703,6 @@
     SUBDIR += v2ray
     SUBDIR += vde
     SUBDIR += vde2
-    SUBDIR += vether-kmod
     SUBDIR += viamillipede
     SUBDIR += vinagre
     SUBDIR += vino

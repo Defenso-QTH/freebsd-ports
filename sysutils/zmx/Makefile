@@ -1,6 +1,6 @@
 PORTNAME=	zmx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.1
+DISTVERSION=	1.0.2
 CATEGORIES=	sysutils
 
 MAINTAINER=	br@barrettruth.com
@@ -9,6 +9,8 @@ WWW=		https://zmx.sh
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+RUN_DEPENDS=	bash:shells/bash
 
 USES=		zig
 

@@ -35,7 +35,7 @@ SUB_FILES=	brave-browser
 
 NO_WRKSUBDIR=	yes
 
-BRAVE_VER?=	1.101.67
+BRAVE_VER?=	1.101.68
 BRAVE_BUILD?=	1
 
 OPTIONS_DEFINE=		DOCS WIDEVINE
@@ -43,7 +43,7 @@ OPTIONS_DEFAULT=	WIDEVINE
 OPTIONS_SUB=		yes
 
 WIDEVINE_DESC=	DRM playback via www/linux-widevine-cdm (Netflix etc.)
-WIDEVINE_USES=	python:3.11+,run
+WIDEVINE_USES=	python:run
 
 .include <bsd.port.options.mk>
 

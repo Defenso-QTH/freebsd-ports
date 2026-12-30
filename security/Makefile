@@ -63,6 +63,7 @@
     SUBDIR += bsmtrace
     SUBDIR += bsmtrace3
     SUBDIR += bumblebee
+    SUBDIR += burpsuite
     SUBDIR += bzrtp
     SUBDIR += c-siphash
     SUBDIR += ca_root_nss
@@ -159,6 +160,7 @@
     SUBDIR += eschalot
     SUBDIR += expiretable
     SUBDIR += exploit-pattern
+    SUBDIR += exploitdb
     SUBDIR += fakeident
     SUBDIR += fakeroot
     SUBDIR += farmhash
@@ -384,6 +386,7 @@
     SUBDIR += mac-robber
     SUBDIR += mailzu
     SUBDIR += makepasswd
+    SUBDIR += maltego
     SUBDIR += maltrail
     SUBDIR += masscan
     SUBDIR += mate-pam-helper
@@ -404,6 +407,8 @@
     SUBDIR += modsecurity3-nginx
     SUBDIR += monkeysphere
     SUBDIR += monocypher
+    SUBDIR += mullvad-vpn
+    SUBDIR += mullvad-vpn-gui
     SUBDIR += munge
     SUBDIR += n2n
     SUBDIR += naabu
@@ -1144,6 +1149,7 @@
     SUBDIR += py-xmlsec
     SUBDIR += py-yara
     SUBDIR += py-yara-python-dex
+    SUBDIR += py-yara-x
     SUBDIR += py-yubikey-manager
     SUBDIR += py-zaproxy
     SUBDIR += py-zkg
@@ -1191,7 +1197,6 @@
     SUBDIR += rubygem-devise-two-factor
     SUBDIR += rubygem-devise-two-factor-rails-gitlab
     SUBDIR += rubygem-devise-two-factor-rails5
-    SUBDIR += rubygem-devise-two-factor-rails70
     SUBDIR += rubygem-devise_pam_authenticatable2
     SUBDIR += rubygem-digest
     SUBDIR += rubygem-digest-crc
@@ -1495,6 +1500,7 @@
     SUBDIR += yafic
     SUBDIR += yapet
     SUBDIR += yara
+    SUBDIR += yara-x
     SUBDIR += yersinia
     SUBDIR += ykclient
     SUBDIR += ykpers

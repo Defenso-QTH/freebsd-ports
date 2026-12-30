@@ -1,6 +1,5 @@
 PORTNAME=	onefetch
-DISTVERSION=	3.4.0
-PORTREVISION=	1
+DISTVERSION=	3.6.0
 CATEGORIES=	sysutils devel
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -11,13 +10,15 @@ WWW=		https://onefetch.dev/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-LIB_DEPENDS=	libgit2.so:devel/libgit2 \
-		libzstd.so:archivers/zstd
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 RUN_DEPENDS=	git:devel/git
 
 USES=		cargo
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	o2sh
+
+CARGO_ENV+=	ZSTD_SYS_USE_PKG_CONFIG=1
 
 PLIST_FILES=	bin/${PORTNAME}
 PORTDOCS=	CONTRIBUTING.md README.md

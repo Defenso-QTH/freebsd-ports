@@ -190,6 +190,7 @@
     SUBDIR += linux-rl9-fontconfig
     SUBDIR += linuxlibertine
     SUBDIR += linuxlibertine-g
+    SUBDIR += literata
     SUBDIR += lohit
     SUBDIR += manrope
     SUBDIR += manu-gothica

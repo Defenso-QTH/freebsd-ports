@@ -109,6 +109,9 @@
     SUBDIR += bareos24-client
     SUBDIR += bareos24-server
     SUBDIR += bareos24-traymonitor
+    SUBDIR += bareos25-client
+    SUBDIR += bareos25-server
+    SUBDIR += bareos25-traymonitor
     SUBDIR += bashtop
     SUBDIR += bastille
     SUBDIR += batmon
@@ -599,7 +602,6 @@
     SUBDIR += ipsc
     SUBDIR += isc-cron
     SUBDIR += isomaster
-    SUBDIR += istio
     SUBDIR += jadm
     SUBDIR += jail-primer
     SUBDIR += jail_exporter
@@ -1340,7 +1342,6 @@
     SUBDIR += rubygem-sys-cpu
     SUBDIR += rubygem-sys-filesystem
     SUBDIR += rubygem-sys-filesystem-gitlab
-    SUBDIR += rubygem-sys-filesystem14
     SUBDIR += rubygem-sys-host
     SUBDIR += rubygem-sys-proctable
     SUBDIR += rubygem-sys-uname
@@ -1621,6 +1622,7 @@
     SUBDIR += u-boot-starfive-visionfive2
     SUBDIR += u-boot-tools
     SUBDIR += u-boot-wandboard
+    SUBDIR += u8hd
     SUBDIR += ua
     SUBDIR += ucored
     SUBDIR += ucspi-ipc
