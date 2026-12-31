@@ -1,0 +1,37 @@
+#!/bin/sh
+
+# PROVIDE: earphones
+# REQUIRE: virtual_oss hcsecd
+# KEYWORD: shutdown
+#
+# Add these lines to /etc/rc.conf to use the earphones when they are on:
+#
+# earphones_enable="YES"
+# earphones_name="earphones"	# Name in /etc/bluetooth/hosts
+#
+# The main virtual_oss(8) needs a loopback device: "-l dsp.loop" after "-d dsp".
+
+. /etc/rc.subr
+
+name="earphones"
+desc="Bluetooth earphones switch"
+rcvar="earphones_enable"
+
+load_rc_config $name
+
+: ${earphones_enable:="NO"}
+: ${earphones_name:="earphones"}
+
+pidfile="/var/run/${name}.pid"
+command="/usr/sbin/daemon"
+command_args="-f -P ${pidfile} %%PREFIX%%/sbin/earphones-switch"
+start_precmd="earphones_prestart"
+
+earphones_prestart()
+{
+	export earphones_name earphones_hci earphones_control earphones_loop
+	export earphones_output earphones_packet_type earphones_interval
+	export earphones_extra_args
+}
+
+run_rc_command "$1"

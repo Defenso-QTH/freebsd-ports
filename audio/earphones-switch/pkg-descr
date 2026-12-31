@@ -1,0 +1,2 @@
+Moves the sound of virtual_oss(8) to Bluetooth earphones when they are on, and
+back when they are gone.  Applications keep running and do not notice.
