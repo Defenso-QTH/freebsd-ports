@@ -1003,9 +1003,6 @@
     SUBDIR += pen
     SUBDIR += php-oauth
     SUBDIR += php-xmlrpc
-    SUBDIR += php82-ldap
-    SUBDIR += php82-soap
-    SUBDIR += php82-sockets
     SUBDIR += php83-ldap
     SUBDIR += php83-soap
     SUBDIR += php83-sockets
@@ -1164,6 +1161,7 @@
     SUBDIR += py-radix
     SUBDIR += py-raet
     SUBDIR += py-rdap
+    SUBDIR += py-rfc3161-client
     SUBDIR += py-ripe.atlas.cousteau
     SUBDIR += py-ripe.atlas.sagan
     SUBDIR += py-ripe.atlas.tools

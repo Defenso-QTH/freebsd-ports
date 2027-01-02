@@ -497,6 +497,7 @@
     SUBDIR += p5-SQL-Abstract-More
     SUBDIR += p5-SQL-Abstract-Pg
     SUBDIR += p5-SQL-Abstract-Plugin-InsertMulti
+    SUBDIR += p5-SQL-Abstract-XS
     SUBDIR += p5-SQL-Interp
     SUBDIR += p5-SQL-Maker
     SUBDIR += p5-SQL-NamedPlaceholder
@@ -628,18 +629,6 @@
     SUBDIR += php-redis
     SUBDIR += php-tarantool
     SUBDIR += php-xapian
-    SUBDIR += php82-dba
-    SUBDIR += php82-mysqli
-    SUBDIR += php82-odbc
-    SUBDIR += php82-pdo
-    SUBDIR += php82-pdo_dblib
-    SUBDIR += php82-pdo_firebird
-    SUBDIR += php82-pdo_mysql
-    SUBDIR += php82-pdo_odbc
-    SUBDIR += php82-pdo_pgsql
-    SUBDIR += php82-pdo_sqlite
-    SUBDIR += php82-pgsql
-    SUBDIR += php82-sqlite3
     SUBDIR += php83-dba
     SUBDIR += php83-mysqli
     SUBDIR += php83-odbc
@@ -970,7 +959,6 @@
     SUBDIR += redis74
     SUBDIR += redis810
     SUBDIR += redis82
-    SUBDIR += redis86
     SUBDIR += redis88
     SUBDIR += redis_exporter
     SUBDIR += redisbloom

@@ -1296,15 +1296,6 @@
     SUBDIR += peg
     SUBDIR += perl2html
     SUBDIR += php-pspell
-    SUBDIR += php82-ctype
-    SUBDIR += php82-dom
-    SUBDIR += php82-enchant
-    SUBDIR += php82-pspell
-    SUBDIR += php82-simplexml
-    SUBDIR += php82-xml
-    SUBDIR += php82-xmlreader
-    SUBDIR += php82-xmlwriter
-    SUBDIR += php82-xsl
     SUBDIR += php83-ctype
     SUBDIR += php83-dom
     SUBDIR += php83-enchant
@@ -1476,6 +1467,7 @@
     SUBDIR += py-flor
     SUBDIR += py-fluent.syntax
     SUBDIR += py-ftfy
+    SUBDIR += py-frostwork
     SUBDIR += py-furo
     SUBDIR += py-gambit-elasticsearch
     SUBDIR += py-genshi
@@ -1885,7 +1877,6 @@
     SUBDIR += redet
     SUBDIR += redisearch
     SUBDIR += redisearch2
-    SUBDIR += redisearch24
     SUBDIR += redisearch26
     SUBDIR += redisearch28
     SUBDIR += redland
@@ -2321,7 +2312,6 @@
     SUBDIR += wordnet
     SUBDIR += write-good
     SUBDIR += wv
-    SUBDIR += wv2
     SUBDIR += xalan-j
     SUBDIR += xan
     SUBDIR += xenv

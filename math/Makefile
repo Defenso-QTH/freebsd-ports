@@ -600,6 +600,7 @@
     SUBDIR += octave-forge-dsppack
     SUBDIR += octave-forge-dynamicprops
     SUBDIR += octave-forge-econometrics
+    SUBDIR += octave-forge-englib
     SUBDIR += octave-forge-fda
     SUBDIR += octave-forge-femoctave
     SUBDIR += octave-forge-fenv
@@ -941,8 +942,6 @@
     SUBDIR += petanque
     SUBDIR += petiga
     SUBDIR += pffft
-    SUBDIR += php82-bcmath
-    SUBDIR += php82-gmp
     SUBDIR += php83-bcmath
     SUBDIR += php83-gmp
     SUBDIR += php84-bcmath
@@ -1126,7 +1125,6 @@
     SUBDIR += py-numpy
     SUBDIR += py-numpy-groupies
     SUBDIR += py-numpy-stl
-    SUBDIR += py-numpy1
     SUBDIR += py-openTSNE
     SUBDIR += py-opt-einsum
     SUBDIR += py-or-tools

@@ -4332,7 +4332,6 @@
     SUBDIR += pecl-opentelemetry
     SUBDIR += pecl-protobuf
     SUBDIR += pecl-psr
-    SUBDIR += pecl-runkit7
     SUBDIR += pecl-sync
     SUBDIR += pecl-uploadprogress
     SUBDIR += pecl-uuid
@@ -4346,7 +4345,6 @@
     SUBDIR += perfetto
     SUBDIR += performance
     SUBDIR += perlconsole
-    SUBDIR += phabricator
     SUBDIR += phasar
     SUBDIR += phorgeit-arcanist
     SUBDIR += phorgeit-arcanist-lib
@@ -4365,16 +4363,6 @@
     SUBDIR += php-raphf
     SUBDIR += php-swoole
     SUBDIR += php-xdebug
-    SUBDIR += php82-ffi
-    SUBDIR += php82-gettext
-    SUBDIR += php82-intl
-    SUBDIR += php82-pcntl
-    SUBDIR += php82-readline
-    SUBDIR += php82-shmop
-    SUBDIR += php82-sysvmsg
-    SUBDIR += php82-sysvsem
-    SUBDIR += php82-sysvshm
-    SUBDIR += php82-tokenizer
     SUBDIR += php83-ffi
     SUBDIR += php83-gettext
     SUBDIR += php83-intl
@@ -5141,6 +5129,7 @@
     SUBDIR += py-foolscap
     SUBDIR += py-forbiddenfruit
     SUBDIR += py-forklib
+    SUBDIR += py-formerly
     SUBDIR += py-fortranformat
     SUBDIR += py-freebsd
     SUBDIR += py-freebsd-sysctl
@@ -5399,6 +5388,7 @@
     SUBDIR += py-jupyterlab_launcher
     SUBDIR += py-kaitaistruct
     SUBDIR += py-kazoo
+    SUBDIR += py-kdl-py
     SUBDIR += py-keystone-engine
     SUBDIR += py-keystoneauth1
     SUBDIR += py-keystonemiddleware
@@ -6243,6 +6233,7 @@
     SUBDIR += py-scikit-build
     SUBDIR += py-scikit-build-core
     SUBDIR += py-scikit-hep-testdata
+    SUBDIR += py-scipy-doctest
     SUBDIR += py-scooby
     SUBDIR += py-scripttest
     SUBDIR += py-scverse-misc
@@ -6528,7 +6519,6 @@
     SUBDIR += py-versioneer
     SUBDIR += py-versioneer-518
     SUBDIR += py-versioningit
-    SUBDIR += py-versiontools
     SUBDIR += py-verspec
     SUBDIR += py-vine
     SUBDIR += py-virtualenv
@@ -6581,6 +6571,7 @@
     SUBDIR += py-xarray
     SUBDIR += py-xarray-einstats
     SUBDIR += py-xarray-simlab
+    SUBDIR += py-xarray-spatial
     SUBDIR += py-xasm
     SUBDIR += py-xattr
     SUBDIR += py-xdg-user-dirs
@@ -7141,6 +7132,7 @@
     SUBDIR += rubygem-aws-sdk-kinesisvideomedia
     SUBDIR += rubygem-aws-sdk-kinesisvideosignalingchannels
     SUBDIR += rubygem-aws-sdk-kinesisvideowebrtcstorage
+    SUBDIR += rubygem-aws-sdk-kiroadmin
     SUBDIR += rubygem-aws-sdk-kms
     SUBDIR += rubygem-aws-sdk-kms-gitlab
     SUBDIR += rubygem-aws-sdk-lakeformation
@@ -9078,7 +9070,6 @@
     SUBDIR += z80ex
     SUBDIR += z88dk
     SUBDIR += zanata-cli
-    SUBDIR += zapcc
     SUBDIR += zeal
     SUBDIR += zfp
     SUBDIR += zix

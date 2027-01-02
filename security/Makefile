@@ -158,6 +158,7 @@
     SUBDIR += enc
     SUBDIR += enchive
     SUBDIR += eschalot
+    SUBDIR += evil-winrm
     SUBDIR += expiretable
     SUBDIR += exploit-pattern
     SUBDIR += exploitdb
@@ -265,7 +266,6 @@
     SUBDIR += keepass-diff
     SUBDIR += keepass-plugin-keepassrpc
     SUBDIR += keepassxc
-    SUBDIR += keepassxc276
     SUBDIR += keepsecret
     SUBDIR += keybase
     SUBDIR += keychain
@@ -850,8 +850,6 @@
     SUBDIR += pgpin
     SUBDIR += php-lbuchs-webauthn
     SUBDIR += php-mcrypt
-    SUBDIR += php82-filter
-    SUBDIR += php82-sodium
     SUBDIR += php83-filter
     SUBDIR += php83-sodium
     SUBDIR += php84-filter

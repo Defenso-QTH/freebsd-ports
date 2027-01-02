@@ -157,8 +157,6 @@
     SUBDIR += dojo
     SUBDIR += dokuwiki
     SUBDIR += dolibarr
-    SUBDIR += dolibarr19
-    SUBDIR += dolibarr20
     SUBDIR += dolibarr21
     SUBDIR += dolibarr22
     SUBDIR += dolibarr23
@@ -194,7 +192,6 @@
     SUBDIR += fabio
     SUBDIR += falkon
     SUBDIR += fancybox
-    SUBDIR += faup
     SUBDIR += fcgi
     SUBDIR += fcgiwrap
     SUBDIR += feroxbuster
@@ -435,7 +432,6 @@
     SUBDIR += mimetex
     SUBDIR += mini_httpd
     SUBDIR += miniflux
-    SUBDIR += minio
     SUBDIR += minio-client
     SUBDIR += miniserve
     SUBDIR += mirrorselect
@@ -477,7 +473,6 @@
     SUBDIR += mod_mono
     SUBDIR += mod_mpm_itk
     SUBDIR += mod_perl2
-    SUBDIR += mod_php82
     SUBDIR += mod_php83
     SUBDIR += mod_php84
     SUBDIR += mod_php85
@@ -655,10 +650,6 @@
     SUBDIR += p5-AMF-Perl
     SUBDIR += p5-Acme-Monta
     SUBDIR += p5-Amon2
-    SUBDIR += p5-Amon2-Lite
-    SUBDIR += p5-Amon2-Plugin-LogDispatch
-    SUBDIR += p5-Amon2-Plugin-Web-CSRFDefender
-    SUBDIR += p5-Amon2-Plugin-Web-MobileAgent
     SUBDIR += p5-Any-Template
     SUBDIR += p5-Any-URI-Escape
     SUBDIR += p5-AnyEvent-HTTP
@@ -768,7 +759,6 @@
     SUBDIR += p5-CGI-Upload
     SUBDIR += p5-CGI-Utils
     SUBDIR += p5-CGI-XMLApplication
-    SUBDIR += p5-CIF-Client
     SUBDIR += p5-CSS-DOM
     SUBDIR += p5-CSS-Inliner
     SUBDIR += p5-Catalyst-Action-REST
@@ -926,7 +916,6 @@
     SUBDIR += p5-Data-TreeDumper-Renderer-DHTML
     SUBDIR += p5-Data-Validate-URI
     SUBDIR += p5-Emplacken
-    SUBDIR += p5-FAQ-OMatic
     SUBDIR += p5-FCGI
     SUBDIR += p5-FCGI-Async
     SUBDIR += p5-FCGI-Client
@@ -1551,9 +1540,6 @@
     SUBDIR += php-laminas-feed
     SUBDIR += php-solr
     SUBDIR += php-url-highlight
-    SUBDIR += php82-opcache
-    SUBDIR += php82-session
-    SUBDIR += php82-tidy
     SUBDIR += php83-opcache
     SUBDIR += php83-session
     SUBDIR += php83-tidy
@@ -2852,7 +2838,6 @@
     SUBDIR += websocat
     SUBDIR += websocketd
     SUBDIR += webstone
-    SUBDIR += webtrees21
     SUBDIR += webtrees22
     SUBDIR += wget2
     SUBDIR += wgetpaste
