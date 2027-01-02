@@ -1,0 +1,9 @@
+Animated boot splash screens made from the Defenso logo, to test the
+kern.vt.splash_frames setting of vt(4):
+
+- gear: turns in a loop
+- reveal: plays once and stays on the last frame
+
+Run "defenso-splash gear" or "defenso-splash reveal" to choose one for the
+next boots, and "defenso-splash off" to go back to the settings in
+loader.conf(5).

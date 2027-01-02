@@ -295,6 +295,7 @@
     SUBDIR += ddrescueview
     SUBDIR += debhelper
     SUBDIR += debootstrap
+    SUBDIR += defenso-splash
     SUBDIR += deltarpm
     SUBDIR += deltup
     SUBDIR += deskflow
